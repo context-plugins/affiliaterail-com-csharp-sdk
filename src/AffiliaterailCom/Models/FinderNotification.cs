@@ -18,8 +18,9 @@ public record FinderNotification
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_notification";
+    public string Object { get; private init; } = "finder_notification";
 
     [JsonPropertyName("kind")]
     public required string Kind

@@ -18,8 +18,9 @@ public record FinderInbox
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_inbox";
+    public string Object { get; private init; } = "finder_inbox";
 
     [JsonPropertyName("address")]
     public required string Address

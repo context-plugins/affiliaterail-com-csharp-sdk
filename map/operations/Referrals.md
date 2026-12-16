@@ -13,6 +13,7 @@ Accessor: `client.Referrals` · Source: `src/AffiliaterailCom/Api/Referrals.cs` 
   - required: `ProgramId`
 - **Query params (wire ← C#)**: `program_id` ← `ProgramId`, `limit` ← `Limit`, `starting_after` ← `StartingAfter`, `ending_before` ← `EndingBefore`, `expand[]` ← `Expand`, `include[]` ← `Include`, `partner_id` ← `PartnerId`, `status` ← `Status`
 - **Returns**: `ReferralList`
+- **Result**: `Task<ApiResult<ReferralList, GetV1ReferralsError>> GetV1ReferralsAsResult(GetV1ReferralsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1ReferralsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.Referrals` · Source: `src/AffiliaterailCom/Api/Referrals.cs` 
   - required: `Id`
 - **Query params (wire ← C#)**: `expand[]` ← `Expand`, `include[]` ← `Include`
 - **Returns**: `Referral`
+- **Result**: `Task<ApiResult<Referral, GetV1ReferralsByIdError>> GetV1ReferralsByIdAsResult(GetV1ReferralsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1ReferralsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

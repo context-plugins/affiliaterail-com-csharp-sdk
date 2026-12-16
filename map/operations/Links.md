@@ -12,6 +12,7 @@ Accessor: `client.Links` · Source: `src/AffiliaterailCom/Api/Links.cs` · 5 ope
 - **Signature**: `DeleteV1LinksById(DeleteV1LinksByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `Deleted`
+- **Result**: `Task<ApiResult<Deleted, DeleteV1LinksByIdError>> DeleteV1LinksByIdAsResult(DeleteV1LinksByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteV1LinksByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Links` · Source: `src/AffiliaterailCom/Api/Links.cs` · 5 ope
   - required: `ProgramId`
 - **Query params (wire ← C#)**: `program_id` ← `ProgramId`, `limit` ← `Limit`, `starting_after` ← `StartingAfter`, `ending_before` ← `EndingBefore`, `expand[]` ← `Expand`, `include[]` ← `Include`, `partner_id` ← `PartnerId`
 - **Returns**: `LinkList`
+- **Result**: `Task<ApiResult<LinkList, GetV1LinksError>> GetV1LinksAsResult(GetV1LinksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1LinksError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -48,6 +50,7 @@ Accessor: `client.Links` · Source: `src/AffiliaterailCom/Api/Links.cs` · 5 ope
   - required: `Id`
 - **Query params (wire ← C#)**: `expand[]` ← `Expand`, `include[]` ← `Include`
 - **Returns**: `Link`
+- **Result**: `Task<ApiResult<Link, GetV1LinksByIdError>> GetV1LinksByIdAsResult(GetV1LinksByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1LinksByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -66,6 +69,7 @@ Accessor: `client.Links` · Source: `src/AffiliaterailCom/Api/Links.cs` · 5 ope
 - **Signature**: `PostV1Links(PostV1LinksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `Link`
+- **Result**: `Task<ApiResult<Link, PostV1LinksError>> PostV1LinksAsResult(PostV1LinksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1LinksError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -83,6 +87,7 @@ Accessor: `client.Links` · Source: `src/AffiliaterailCom/Api/Links.cs` · 5 ope
 - **Signature**: `PostV1LinksById(PostV1LinksByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `Link`
+- **Result**: `Task<ApiResult<Link, PostV1LinksByIdError>> PostV1LinksByIdAsResult(PostV1LinksByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1LinksByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

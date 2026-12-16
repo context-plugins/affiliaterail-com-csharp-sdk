@@ -9,8 +9,9 @@ namespace AffiliaterailCom.Models;
 
 public record FinderHideResult
 {
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_hide_result";
+    public string Object { get; private init; } = "finder_hide_result";
 
     [JsonPropertyName("hidden")]
     public required IReadOnlyList<string> Hidden

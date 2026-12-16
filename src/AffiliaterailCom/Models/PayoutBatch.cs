@@ -19,8 +19,9 @@ public record PayoutBatch
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "payout_batch";
+    public string Object { get; private init; } = "payout_batch";
 
     /// <summary>
     /// Prefixed id (<c>prg_…</c>)

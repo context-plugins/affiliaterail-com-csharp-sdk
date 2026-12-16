@@ -18,8 +18,9 @@ public record FinderScan
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_scan";
+    public string Object { get; private init; } = "finder_scan";
 
     [JsonPropertyName("trigger")]
     public required string Trigger

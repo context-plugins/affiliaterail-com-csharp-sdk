@@ -9,8 +9,9 @@ namespace AffiliaterailCom.Models;
 
 public record MagicLink
 {
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "magic_link";
+    public string Object { get; private init; } = "magic_link";
 
     /// <summary>
     /// Prefixed id (<c>part_…</c>)

@@ -12,6 +12,7 @@ Accessor: `client.Programs` · Source: `src/AffiliaterailCom/Api/Programs.cs` ·
 - **Signature**: `GetV1Programs(GetV1ProgramsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `starting_after` ← `StartingAfter`, `ending_before` ← `EndingBefore`, `include[]` ← `Include`
 - **Returns**: `ProgramList`
+- **Result**: `Task<ApiResult<ProgramList, GetV1ProgramsError>> GetV1ProgramsAsResult(GetV1ProgramsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1ProgramsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Programs` · Source: `src/AffiliaterailCom/Api/Programs.cs` ·
   - required: `Id`
 - **Query params (wire ← C#)**: `expand[]` ← `Expand`, `include[]` ← `Include`
 - **Returns**: `Program`
+- **Result**: `Task<ApiResult<Program, GetV1ProgramsByIdError>> GetV1ProgramsByIdAsResult(GetV1ProgramsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1ProgramsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -48,6 +50,7 @@ Accessor: `client.Programs` · Source: `src/AffiliaterailCom/Api/Programs.cs` ·
 - **Signature**: `PostV1ProgramsById(PostV1ProgramsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `Program`
+- **Result**: `Task<ApiResult<Program, PostV1ProgramsByIdError>> PostV1ProgramsByIdAsResult(PostV1ProgramsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1ProgramsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

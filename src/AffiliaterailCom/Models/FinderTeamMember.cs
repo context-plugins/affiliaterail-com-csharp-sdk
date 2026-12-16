@@ -17,8 +17,9 @@ public record FinderTeamMember
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_team_member";
+    public string Object { get; private init; } = "finder_team_member";
 
     /// <summary>
     /// What <c>assignee_user_id</c> and <c>author_user_id</c> take

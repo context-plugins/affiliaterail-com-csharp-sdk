@@ -9,8 +9,9 @@ namespace AffiliaterailCom.Models;
 
 public record FinderPipeline
 {
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_pipeline";
+    public string Object { get; private init; } = "finder_pipeline";
 
     /// <summary>
     /// Prefixed id (<c>fbr_…</c>)

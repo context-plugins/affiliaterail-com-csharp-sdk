@@ -20,8 +20,9 @@ public record FinderBrand
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_brand";
+    public string Object { get; private init; } = "finder_brand";
 
     [JsonPropertyName("domain")]
     public required string Domain

@@ -19,8 +19,9 @@ public record FinderThread
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_thread";
+    public string Object { get; private init; } = "finder_thread";
 
     /// <summary>
     /// The matched prospect, or null when the reply matches nobody yet

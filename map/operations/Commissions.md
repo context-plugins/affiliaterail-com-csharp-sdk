@@ -13,6 +13,7 @@ Accessor: `client.Commissions` · Source: `src/AffiliaterailCom/Api/Commissions.
   - required: `ProgramId`
 - **Query params (wire ← C#)**: `program_id` ← `ProgramId`, `limit` ← `Limit`, `starting_after` ← `StartingAfter`, `ending_before` ← `EndingBefore`, `expand[]` ← `Expand`, `include[]` ← `Include`, `partner_id` ← `PartnerId`, `status` ← `Status`, `sale_id` ← `SaleId`, `payout_id` ← `PayoutId`, `kind` ← `Kind`
 - **Returns**: `CommissionList`
+- **Result**: `Task<ApiResult<CommissionList, GetV1CommissionsError>> GetV1CommissionsAsResult(GetV1CommissionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1CommissionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.Commissions` · Source: `src/AffiliaterailCom/Api/Commissions.
   - required: `Id`
 - **Query params (wire ← C#)**: `expand[]` ← `Expand`, `include[]` ← `Include`
 - **Returns**: `Commission`
+- **Result**: `Task<ApiResult<Commission, GetV1CommissionsByIdError>> GetV1CommissionsByIdAsResult(GetV1CommissionsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1CommissionsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -53,6 +55,7 @@ Accessor: `client.Commissions` · Source: `src/AffiliaterailCom/Api/Commissions.
   - required: `ProgramId`, `From`, `To`
 - **Query params (wire ← C#)**: `program_id` ← `ProgramId`, `from` ← `From`, `to` ← `To`, `limit` ← `Limit`, `starting_after` ← `StartingAfter`, `ending_before` ← `EndingBefore`, `expand[]` ← `Expand`, `include[]` ← `Include`, `partner_id` ← `PartnerId`, `status` ← `Status`
 - **Returns**: `MaturingCommissionList`
+- **Result**: `Task<ApiResult<MaturingCommissionList, GetV1CommissionsMaturingError>> GetV1CommissionsMaturingAsResult(GetV1CommissionsMaturingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1CommissionsMaturingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +75,7 @@ Accessor: `client.Commissions` · Source: `src/AffiliaterailCom/Api/Commissions.
 - **Signature**: `PostV1Commissions(PostV1CommissionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `Commission`
+- **Result**: `Task<ApiResult<Commission, PostV1CommissionsError>> PostV1CommissionsAsResult(PostV1CommissionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1CommissionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -89,6 +93,7 @@ Accessor: `client.Commissions` · Source: `src/AffiliaterailCom/Api/Commissions.
 - **Signature**: `PostV1CommissionsByIdApprove(PostV1CommissionsByIdApproveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `Commission`
+- **Result**: `Task<ApiResult<Commission, PostV1CommissionsByIdApproveError>> PostV1CommissionsByIdApproveAsResult(PostV1CommissionsByIdApproveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1CommissionsByIdApproveError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -106,6 +111,7 @@ Accessor: `client.Commissions` · Source: `src/AffiliaterailCom/Api/Commissions.
 - **Signature**: `PostV1CommissionsByIdReject(PostV1CommissionsByIdRejectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `Commission`
+- **Result**: `Task<ApiResult<Commission, PostV1CommissionsByIdRejectError>> PostV1CommissionsByIdRejectAsResult(PostV1CommissionsByIdRejectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1CommissionsByIdRejectError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

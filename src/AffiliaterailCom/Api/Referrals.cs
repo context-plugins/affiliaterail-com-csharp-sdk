@@ -65,6 +65,44 @@ public sealed class Referrals
             cancellationToken);
 
     /// <summary>
+    /// List referrals
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ReferralList"/> of <see cref="GetV1ReferralsError"/> instance.</returns>
+    /// <remarks>
+    /// A referral is a unique visit, not a person. It moves <c>visit</c> -&gt; <c>lead</c> -&gt; <c>converted</c> and expires at <c>expires_at</c>, written from the program's cookie window at creation.
+    /// <para>
+    /// <b>Scope:</b> <c>read</c>
+    /// </para>
+    /// </remarks>
+    public Task<ApiResult<ReferralList, GetV1ReferralsError>> GetV1ReferralsAsResult(GetV1ReferralsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/referrals"),
+            [],
+            [
+                new Param("program_id", request.ProgramId),
+                new Param("limit", request.Limit),
+                new Param("starting_after", request.StartingAfter),
+                new Param("ending_before", request.EndingBefore),
+                new Param("expand[]", request.Expand),
+                new Param("include[]", request.Include),
+                new Param("partner_id", request.PartnerId),
+                new Param("status", request.Status),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ReferralList>(),
+            GetV1ReferralsError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Retrieve a referral
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -79,6 +117,32 @@ public sealed class Referrals
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/referrals/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [new Param("expand[]", request.Expand), new Param("include[]", request.Include)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<Referral>(),
+            GetV1ReferralsByIdError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Retrieve a referral
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="Referral"/> of <see cref="GetV1ReferralsByIdError"/> instance.</returns>
+    /// <remarks>
+    /// <b>Scope:</b> <c>read</c>
+    /// </remarks>
+    public Task<ApiResult<Referral, GetV1ReferralsByIdError>> GetV1ReferralsByIdAsResult(GetV1ReferralsByIdRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/referrals/{id}"),
             [new TemplateParam("id", request.Id)],
             [new Param("expand[]", request.Expand), new Param("include[]", request.Include)],

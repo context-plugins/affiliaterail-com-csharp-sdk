@@ -18,8 +18,9 @@ public record FinderNote
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_note";
+    public string Object { get; private init; } = "finder_note";
 
     /// <summary>
     /// Prefixed id (<c>fdi_…</c>)

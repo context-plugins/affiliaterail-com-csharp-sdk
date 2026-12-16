@@ -8,8 +8,9 @@ namespace AffiliaterailCom.Models;
 
 public record FinderSaveResult
 {
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_save_result";
+    public string Object { get; private init; } = "finder_save_result";
 
     /// <summary>
     /// The ids that weren't saved before this call

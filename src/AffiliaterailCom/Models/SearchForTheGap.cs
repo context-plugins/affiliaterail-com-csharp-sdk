@@ -9,8 +9,9 @@ namespace AffiliaterailCom.Models;
 /// </summary>
 public record SearchForTheGap
 {
+    [JsonInclude]
     [JsonPropertyName("type")]
-    public string Type { get; } = "topic";
+    public string Type { get; private init; } = "topic";
 
     [JsonPropertyName("seed")]
     public required string Seed

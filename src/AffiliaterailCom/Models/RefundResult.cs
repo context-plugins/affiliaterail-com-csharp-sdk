@@ -7,8 +7,9 @@ namespace AffiliaterailCom.Models;
 
 public record RefundResult
 {
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "refund";
+    public string Object { get; private init; } = "refund";
 
     /// <summary>
     /// Prefixed id (<c>sale_…</c>)

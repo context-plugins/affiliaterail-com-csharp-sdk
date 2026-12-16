@@ -6,8 +6,9 @@ namespace AffiliaterailCom.Models;
 
 public record InboundSigning
 {
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "inbound_signing";
+    public string Object { get; private init; } = "inbound_signing";
 
     [JsonPropertyName("key_id")]
     public required string KeyId

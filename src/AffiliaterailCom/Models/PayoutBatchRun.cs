@@ -8,8 +8,9 @@ namespace AffiliaterailCom.Models;
 
 public record PayoutBatchRun
 {
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "payout_batch_run";
+    public string Object { get; private init; } = "payout_batch_run";
 
     [JsonPropertyName("batches")]
     public required IReadOnlyList<PayoutBatch> Batches

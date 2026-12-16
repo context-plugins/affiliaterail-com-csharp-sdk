@@ -12,6 +12,7 @@ Accessor: `client.Groups` · Source: `src/AffiliaterailCom/Api/Groups.cs` · 5 o
 - **Signature**: `DeleteV1GroupsById(DeleteV1GroupsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `Deleted`
+- **Result**: `Task<ApiResult<Deleted, DeleteV1GroupsByIdError>> DeleteV1GroupsByIdAsResult(DeleteV1GroupsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteV1GroupsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Groups` · Source: `src/AffiliaterailCom/Api/Groups.cs` · 5 o
   - required: `ProgramId`
 - **Query params (wire ← C#)**: `program_id` ← `ProgramId`, `limit` ← `Limit`, `starting_after` ← `StartingAfter`, `ending_before` ← `EndingBefore`, `expand[]` ← `Expand`, `include[]` ← `Include`
 - **Returns**: `GroupList`
+- **Result**: `Task<ApiResult<GroupList, GetV1GroupsError>> GetV1GroupsAsResult(GetV1GroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1GroupsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -48,6 +50,7 @@ Accessor: `client.Groups` · Source: `src/AffiliaterailCom/Api/Groups.cs` · 5 o
   - required: `Id`
 - **Query params (wire ← C#)**: `expand[]` ← `Expand`, `include[]` ← `Include`
 - **Returns**: `Group`
+- **Result**: `Task<ApiResult<Group, GetV1GroupsByIdError>> GetV1GroupsByIdAsResult(GetV1GroupsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1GroupsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -66,6 +69,7 @@ Accessor: `client.Groups` · Source: `src/AffiliaterailCom/Api/Groups.cs` · 5 o
 - **Signature**: `PostV1Groups(PostV1GroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `Group`
+- **Result**: `Task<ApiResult<Group, PostV1GroupsError>> PostV1GroupsAsResult(PostV1GroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1GroupsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -83,6 +87,7 @@ Accessor: `client.Groups` · Source: `src/AffiliaterailCom/Api/Groups.cs` · 5 o
 - **Signature**: `PostV1GroupsById(PostV1GroupsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `Group`
+- **Result**: `Task<ApiResult<Group, PostV1GroupsByIdError>> PostV1GroupsByIdAsResult(PostV1GroupsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1GroupsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

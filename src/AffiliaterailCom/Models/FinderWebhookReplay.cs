@@ -7,8 +7,9 @@ namespace AffiliaterailCom.Models;
 
 public record FinderWebhookReplay
 {
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_webhook_replay";
+    public string Object { get; private init; } = "finder_webhook_replay";
 
     /// <summary>
     /// The new delivery

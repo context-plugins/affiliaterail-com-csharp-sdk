@@ -20,8 +20,9 @@ public record WebhookEndpoint
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "webhook_endpoint";
+    public string Object { get; private init; } = "webhook_endpoint";
 
     /// <summary>
     /// Prefixed id (<c>prg_…</c>)

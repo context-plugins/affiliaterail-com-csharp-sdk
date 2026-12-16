@@ -19,8 +19,9 @@ public record FinderCreditEntry
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_credit_entry";
+    public string Object { get; private init; } = "finder_credit_entry";
 
     [JsonPropertyName("kind")]
     public required KindSearch Kind

@@ -12,6 +12,7 @@ Accessor: `client.Resources` · Source: `src/AffiliaterailCom/Api/Resources.cs` 
 - **Signature**: `DeleteV1ResourcesById(DeleteV1ResourcesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `Deleted`
+- **Result**: `Task<ApiResult<Deleted, DeleteV1ResourcesByIdError>> DeleteV1ResourcesByIdAsResult(DeleteV1ResourcesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteV1ResourcesByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Resources` · Source: `src/AffiliaterailCom/Api/Resources.cs` 
   - required: `ProgramId`
 - **Query params (wire ← C#)**: `program_id` ← `ProgramId`, `limit` ← `Limit`, `starting_after` ← `StartingAfter`, `ending_before` ← `EndingBefore`, `expand[]` ← `Expand`, `include[]` ← `Include`
 - **Returns**: `ResourceList`
+- **Result**: `Task<ApiResult<ResourceList, GetV1ResourcesError>> GetV1ResourcesAsResult(GetV1ResourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1ResourcesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.Resources` · Source: `src/AffiliaterailCom/Api/Resources.cs` 
 - **Signature**: `GetV1ResourcesById(GetV1ResourcesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `Resource`
+- **Result**: `Task<ApiResult<Resource, GetV1ResourcesByIdError>> GetV1ResourcesByIdAsResult(GetV1ResourcesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1ResourcesByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -63,6 +66,7 @@ Accessor: `client.Resources` · Source: `src/AffiliaterailCom/Api/Resources.cs` 
 - **Signature**: `PostV1Resources(PostV1ResourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `Resource`
+- **Result**: `Task<ApiResult<Resource, PostV1ResourcesError>> PostV1ResourcesAsResult(PostV1ResourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1ResourcesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -80,6 +84,7 @@ Accessor: `client.Resources` · Source: `src/AffiliaterailCom/Api/Resources.cs` 
 - **Signature**: `PostV1ResourcesById(PostV1ResourcesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `Resource`
+- **Result**: `Task<ApiResult<Resource, PostV1ResourcesByIdError>> PostV1ResourcesByIdAsResult(PostV1ResourcesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1ResourcesByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

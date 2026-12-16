@@ -12,6 +12,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `GetV1FinderActivity(GetV1FinderActivityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `brand_id` ← `BrandId`, `verb` ← `Verb`, `actor` ← `Actor`, `prospect_id` ← `ProspectId`, `since` ← `Since`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `FinderActivityPage`
+- **Result**: `Task<ApiResult<FinderActivityPage, GetV1FinderActivityError>> GetV1FinderActivityAsResult(GetV1FinderActivityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderActivityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `GetV1FinderBrands(GetV1FinderBrandsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `FinderBrandPage`
+- **Result**: `Task<ApiResult<FinderBrandPage, GetV1FinderBrandsError>> GetV1FinderBrandsAsResult(GetV1FinderBrandsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderBrandsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -44,6 +46,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `GetV1FinderBrandsById(GetV1FinderBrandsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `FinderBrandDetail`
+- **Result**: `Task<ApiResult<FinderBrandDetail, GetV1FinderBrandsByIdError>> GetV1FinderBrandsByIdAsResult(GetV1FinderBrandsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderBrandsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -60,6 +63,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `GetV1FinderCampaigns(GetV1FinderCampaignsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `brand_id` ← `BrandId`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `FinderCampaignPage`
+- **Result**: `Task<ApiResult<FinderCampaignPage, GetV1FinderCampaignsError>> GetV1FinderCampaignsAsResult(GetV1FinderCampaignsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderCampaignsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -76,6 +80,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `GetV1FinderCampaignsById(GetV1FinderCampaignsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `FinderCampaignDetail`
+- **Result**: `Task<ApiResult<FinderCampaignDetail, GetV1FinderCampaignsByIdError>> GetV1FinderCampaignsByIdAsResult(GetV1FinderCampaignsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderCampaignsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -91,6 +96,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Auth**: `options.BearerAuth`
 - **Signature**: `GetV1FinderCredits(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `FinderCredits`
+- **Result**: `Task<ApiResult<FinderCredits, GetV1FinderCreditsError>> GetV1FinderCreditsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderCreditsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -106,6 +112,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `GetV1FinderCreditsLedger(GetV1FinderCreditsLedgerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `kind` ← `Kind`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `FinderCreditEntryPage`
+- **Result**: `Task<ApiResult<FinderCreditEntryPage, GetV1FinderCreditsLedgerError>> GetV1FinderCreditsLedgerAsResult(GetV1FinderCreditsLedgerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderCreditsLedgerError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -123,6 +130,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `GetV1FinderDeals(GetV1FinderDealsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `brand_id` ← `BrandId`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `FinderDealPage`
+- **Result**: `Task<ApiResult<FinderDealPage, GetV1FinderDealsError>> GetV1FinderDealsAsResult(GetV1FinderDealsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderDealsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -139,6 +147,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `GetV1FinderDealsById(GetV1FinderDealsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `FinderDealDetail`
+- **Result**: `Task<ApiResult<FinderDealDetail, GetV1FinderDealsByIdError>> GetV1FinderDealsByIdAsResult(GetV1FinderDealsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderDealsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -155,6 +164,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `GetV1FinderExclusions(GetV1FinderExclusionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `brand_id` ← `BrandId`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `FinderExclusionPage`
+- **Result**: `Task<ApiResult<FinderExclusionPage, GetV1FinderExclusionsError>> GetV1FinderExclusionsAsResult(GetV1FinderExclusionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderExclusionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -171,6 +181,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `GetV1FinderLanes(GetV1FinderLanesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `brand_id` ← `BrandId`, `stage` ← `Stage`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `FinderLanePage`
+- **Result**: `Task<ApiResult<FinderLanePage, GetV1FinderLanesError>> GetV1FinderLanesAsResult(GetV1FinderLanesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderLanesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -188,6 +199,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `GetV1FinderLists(GetV1FinderListsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `brand_id` ← `BrandId`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `FinderListPage`
+- **Result**: `Task<ApiResult<FinderListPage, GetV1FinderListsError>> GetV1FinderListsAsResult(GetV1FinderListsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderListsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -204,6 +216,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `GetV1FinderNotifications(GetV1FinderNotificationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `user_id` ← `UserId`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `FinderNotificationPage`
+- **Result**: `Task<ApiResult<FinderNotificationPage, GetV1FinderNotificationsError>> GetV1FinderNotificationsAsResult(GetV1FinderNotificationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderNotificationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -220,6 +233,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `GetV1FinderPipeline(GetV1FinderPipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `brand_id` ← `BrandId`, `channel` ← `Channel`, `country` ← `Country`, `assignee` ← `Assignee`, `list_id` ← `ListId`, `tag` ← `Tag`
 - **Returns**: `FinderPipeline`
+- **Result**: `Task<ApiResult<FinderPipeline, GetV1FinderPipelineError>> GetV1FinderPipelineAsResult(GetV1FinderPipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderPipelineError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -237,6 +251,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `GetV1FinderProspects(GetV1FinderProspectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `brand_id` ← `BrandId`, `view` ← `View`, `channel` ← `Channel`, `fit` ← `Fit`, `search` ← `Search`, `country` ← `Country`, `language` ← `Language`, `competitor` ← `Competitor`, `stage` ← `Stage`, `has_email` ← `HasEmail`, `assignee` ← `Assignee`, `list_id` ← `ListId`, `sort` ← `Sort`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `FinderProspectPage`
+- **Result**: `Task<ApiResult<FinderProspectPage, GetV1FinderProspectsError>> GetV1FinderProspectsAsResult(GetV1FinderProspectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderProspectsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -259,6 +274,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `GetV1FinderProspectsById(GetV1FinderProspectsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `FinderProspectDetail`
+- **Result**: `Task<ApiResult<FinderProspectDetail, GetV1FinderProspectsByIdError>> GetV1FinderProspectsByIdAsResult(GetV1FinderProspectsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderProspectsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -276,6 +292,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
   - required: `Id`
 - **Query params (wire ← C#)**: `verb` ← `Verb`, `since` ← `Since`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `FinderActivityPage`
+- **Result**: `Task<ApiResult<FinderActivityPage, GetV1FinderProspectsByIdActivityError>> GetV1FinderProspectsByIdActivityAsResult(GetV1FinderProspectsByIdActivityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderProspectsByIdActivityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -293,6 +310,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
   - required: `Id`
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `FinderNotePage`
+- **Result**: `Task<ApiResult<FinderNotePage, GetV1FinderProspectsByIdNotesError>> GetV1FinderProspectsByIdNotesAsResult(GetV1FinderProspectsByIdNotesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderProspectsByIdNotesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -309,6 +327,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `GetV1FinderRequests(GetV1FinderRequestsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `FinderRequestPage`
+- **Result**: `Task<ApiResult<FinderRequestPage, GetV1FinderRequestsError>> GetV1FinderRequestsAsResult(GetV1FinderRequestsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderRequestsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -325,6 +344,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `GetV1FinderSaved(GetV1FinderSavedRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `brand_id` ← `BrandId`, `view` ← `View`, `channel` ← `Channel`, `fit` ← `Fit`, `search` ← `Search`, `country` ← `Country`, `language` ← `Language`, `competitor` ← `Competitor`, `stage` ← `Stage`, `has_email` ← `HasEmail`, `assignee` ← `Assignee`, `list_id` ← `ListId`, `sort` ← `Sort`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `FinderSavedProspectPage`
+- **Result**: `Task<ApiResult<FinderSavedProspectPage, GetV1FinderSavedError>> GetV1FinderSavedAsResult(GetV1FinderSavedRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderSavedError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -347,6 +367,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `GetV1FinderSearches(GetV1FinderSearchesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `brand_id` ← `BrandId`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `FinderSearchPage`
+- **Result**: `Task<ApiResult<FinderSearchPage, GetV1FinderSearchesError>> GetV1FinderSearchesAsResult(GetV1FinderSearchesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderSearchesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -363,6 +384,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `GetV1FinderSearchesById(GetV1FinderSearchesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `FinderSearch`
+- **Result**: `Task<ApiResult<FinderSearch, GetV1FinderSearchesByIdError>> GetV1FinderSearchesByIdAsResult(GetV1FinderSearchesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderSearchesByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -379,6 +401,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `GetV1FinderSegments(GetV1FinderSegmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `brand_id` ← `BrandId`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `FinderSegmentPage`
+- **Result**: `Task<ApiResult<FinderSegmentPage, GetV1FinderSegmentsError>> GetV1FinderSegmentsAsResult(GetV1FinderSegmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderSegmentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -396,6 +419,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
   - required: `Id`
 - **Query params (wire ← C#)**: `sort` ← `Sort`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `FinderProspectPage`
+- **Result**: `Task<ApiResult<FinderProspectPage, GetV1FinderSegmentsByIdMembersError>> GetV1FinderSegmentsByIdMembersAsResult(GetV1FinderSegmentsByIdMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderSegmentsByIdMembersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -412,6 +436,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Auth**: `options.BearerAuth`
 - **Signature**: `GetV1FinderSettings(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `FinderSettings`
+- **Result**: `Task<ApiResult<FinderSettings, GetV1FinderSettingsError>> GetV1FinderSettingsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderSettingsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -427,6 +452,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `GetV1FinderTeam(GetV1FinderTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `FinderTeamMemberPage`
+- **Result**: `Task<ApiResult<FinderTeamMemberPage, GetV1FinderTeamError>> GetV1FinderTeamAsResult(GetV1FinderTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderTeamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -443,6 +469,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `GetV1FinderThreads(GetV1FinderThreadsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `view` ← `View`, `filter` ← `Filter`, `inbox_id` ← `InboxId`, `owner_user_id` ← `OwnerUserId`, `stage` ← `Stage`, `campaign_id` ← `CampaignId`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `FinderThreadPage`
+- **Result**: `Task<ApiResult<FinderThreadPage, GetV1FinderThreadsError>> GetV1FinderThreadsAsResult(GetV1FinderThreadsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderThreadsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -462,6 +489,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `GetV1FinderThreadsById(GetV1FinderThreadsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `FinderThreadDetail`
+- **Result**: `Task<ApiResult<FinderThreadDetail, GetV1FinderThreadsByIdError>> GetV1FinderThreadsByIdAsResult(GetV1FinderThreadsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderThreadsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -478,6 +506,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `PostV1FinderAsk(PostV1FinderAskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `FinderAsk`
+- **Result**: `Task<ApiResult<FinderAsk, PostV1FinderAskError>> PostV1FinderAskAsResult(PostV1FinderAskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1FinderAskError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -495,6 +524,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `PostV1FinderBrandsById(PostV1FinderBrandsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `FinderBrand`
+- **Result**: `Task<ApiResult<FinderBrand, PostV1FinderBrandsByIdError>> PostV1FinderBrandsByIdAsResult(PostV1FinderBrandsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1FinderBrandsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -512,6 +542,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `PostV1FinderCampaigns(PostV1FinderCampaignsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `FinderCampaignDetail`
+- **Result**: `Task<ApiResult<FinderCampaignDetail, PostV1FinderCampaignsError>> PostV1FinderCampaignsAsResult(PostV1FinderCampaignsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1FinderCampaignsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -529,6 +560,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `PostV1FinderCampaignsByIdPause(PostV1FinderCampaignsByIdPauseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `FinderCampaignDetail`
+- **Result**: `Task<ApiResult<FinderCampaignDetail, PostV1FinderCampaignsByIdPauseError>> PostV1FinderCampaignsByIdPauseAsResult(PostV1FinderCampaignsByIdPauseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1FinderCampaignsByIdPauseError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -545,6 +577,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `PostV1FinderCampaignsByIdResume(PostV1FinderCampaignsByIdResumeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `FinderCampaignDetail`
+- **Result**: `Task<ApiResult<FinderCampaignDetail, PostV1FinderCampaignsByIdResumeError>> PostV1FinderCampaignsByIdResumeAsResult(PostV1FinderCampaignsByIdResumeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1FinderCampaignsByIdResumeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -561,6 +594,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `PostV1FinderCampaignsByIdStop(PostV1FinderCampaignsByIdStopRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `FinderCampaignDetail`
+- **Result**: `Task<ApiResult<FinderCampaignDetail, PostV1FinderCampaignsByIdStopError>> PostV1FinderCampaignsByIdStopAsResult(PostV1FinderCampaignsByIdStopRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1FinderCampaignsByIdStopError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -577,6 +611,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `PostV1FinderDeals(PostV1FinderDealsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `FinderDealDetail`
+- **Result**: `Task<ApiResult<FinderDealDetail, PostV1FinderDealsError>> PostV1FinderDealsAsResult(PostV1FinderDealsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1FinderDealsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -594,6 +629,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `PostV1FinderDealsById(PostV1FinderDealsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `FinderDealDetail`
+- **Result**: `Task<ApiResult<FinderDealDetail, PostV1FinderDealsByIdError>> PostV1FinderDealsByIdAsResult(PostV1FinderDealsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1FinderDealsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -611,6 +647,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `PostV1FinderExclusions(PostV1FinderExclusionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `FinderExclusionResult`
+- **Result**: `Task<ApiResult<FinderExclusionResult, PostV1FinderExclusionsError>> PostV1FinderExclusionsAsResult(PostV1FinderExclusionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1FinderExclusionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -628,6 +665,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `PostV1FinderLists(PostV1FinderListsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `FinderList`
+- **Result**: `Task<ApiResult<FinderList, PostV1FinderListsError>> PostV1FinderListsAsResult(PostV1FinderListsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1FinderListsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -645,6 +683,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `PostV1FinderListsByIdMembers(PostV1FinderListsByIdMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `FinderListMembersResult`
+- **Result**: `Task<ApiResult<FinderListMembersResult, PostV1FinderListsByIdMembersError>> PostV1FinderListsByIdMembersAsResult(PostV1FinderListsByIdMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1FinderListsByIdMembersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -662,6 +701,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `PostV1FinderPipelineByDiscoveryIdLane(PostV1FinderPipelineByDiscoveryIdLaneRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DiscoveryId`, `Body`
 - **Returns**: `FinderLaneResult`
+- **Result**: `Task<ApiResult<FinderLaneResult, PostV1FinderPipelineByDiscoveryIdLaneError>> PostV1FinderPipelineByDiscoveryIdLaneAsResult(PostV1FinderPipelineByDiscoveryIdLaneRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1FinderPipelineByDiscoveryIdLaneError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -679,6 +719,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `PostV1FinderPipelineByDiscoveryIdStage(PostV1FinderPipelineByDiscoveryIdStageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DiscoveryId`, `Body`
 - **Returns**: `FinderStageResult`
+- **Result**: `Task<ApiResult<FinderStageResult, PostV1FinderPipelineByDiscoveryIdStageError>> PostV1FinderPipelineByDiscoveryIdStageAsResult(PostV1FinderPipelineByDiscoveryIdStageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1FinderPipelineByDiscoveryIdStageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -696,6 +737,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `PostV1FinderProspectsById(PostV1FinderProspectsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `FinderProspectDetail`
+- **Result**: `Task<ApiResult<FinderProspectDetail, PostV1FinderProspectsByIdError>> PostV1FinderProspectsByIdAsResult(PostV1FinderProspectsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1FinderProspectsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -713,6 +755,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `PostV1FinderProspectsByIdNotes(PostV1FinderProspectsByIdNotesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `FinderNote`
+- **Result**: `Task<ApiResult<FinderNote, PostV1FinderProspectsByIdNotesError>> PostV1FinderProspectsByIdNotesAsResult(PostV1FinderProspectsByIdNotesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1FinderProspectsByIdNotesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -730,6 +773,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `PostV1FinderProspectsByIdRevealEmail(PostV1FinderProspectsByIdRevealEmailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `FinderRevealResult`
+- **Result**: `Task<ApiResult<FinderRevealResult, PostV1FinderProspectsByIdRevealEmailError>> PostV1FinderProspectsByIdRevealEmailAsResult(PostV1FinderProspectsByIdRevealEmailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1FinderProspectsByIdRevealEmailError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -746,6 +790,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `PostV1FinderProspectsHide(PostV1FinderProspectsHideRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `FinderHideResult`
+- **Result**: `Task<ApiResult<FinderHideResult, PostV1FinderProspectsHideError>> PostV1FinderProspectsHideAsResult(PostV1FinderProspectsHideRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1FinderProspectsHideError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -763,6 +808,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `PostV1FinderProspectsRestore(PostV1FinderProspectsRestoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `FinderRestoreResult`
+- **Result**: `Task<ApiResult<FinderRestoreResult, PostV1FinderProspectsRestoreError>> PostV1FinderProspectsRestoreAsResult(PostV1FinderProspectsRestoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1FinderProspectsRestoreError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -780,6 +826,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `PostV1FinderProspectsSave(PostV1FinderProspectsSaveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `FinderSaveResult`
+- **Result**: `Task<ApiResult<FinderSaveResult, PostV1FinderProspectsSaveError>> PostV1FinderProspectsSaveAsResult(PostV1FinderProspectsSaveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1FinderProspectsSaveError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -797,6 +844,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `PostV1FinderSearches(PostV1FinderSearchesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `FinderSearch`
+- **Result**: `Task<ApiResult<FinderSearch, PostV1FinderSearchesError>> PostV1FinderSearchesAsResult(PostV1FinderSearchesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1FinderSearchesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -814,6 +862,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `PostV1FinderSearchesClone(PostV1FinderSearchesCloneRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `FinderSearch`
+- **Result**: `Task<ApiResult<FinderSearch, PostV1FinderSearchesCloneError>> PostV1FinderSearchesCloneAsResult(PostV1FinderSearchesCloneRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1FinderSearchesCloneError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -831,6 +880,7 @@ Accessor: `client.RecruitAffiliatesAi` · Source: `src/AffiliaterailCom/Api/Recr
 - **Signature**: `PostV1FinderSearchesCloneProfile(PostV1FinderSearchesCloneProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `FinderCloneProfile`
+- **Result**: `Task<ApiResult<FinderCloneProfile, PostV1FinderSearchesCloneProfileError>> PostV1FinderSearchesCloneProfileAsResult(PostV1FinderSearchesCloneProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1FinderSearchesCloneProfileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -13,6 +13,7 @@ Accessor: `client.Balances` · Source: `src/AffiliaterailCom/Api/Balances.cs` ·
   - required: `ProgramId`
 - **Query params (wire ← C#)**: `program_id` ← `ProgramId`, `limit` ← `Limit`, `starting_after` ← `StartingAfter`, `ending_before` ← `EndingBefore`, `expand[]` ← `Expand`, `include[]` ← `Include`, `partner_id` ← `PartnerId`, `currency` ← `Currency`
 - **Returns**: `BalanceList`
+- **Result**: `Task<ApiResult<BalanceList, GetV1BalancesError>> GetV1BalancesAsResult(GetV1BalancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1BalancesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.Balances` · Source: `src/AffiliaterailCom/Api/Balances.cs` ·
   - required: `Id`
 - **Query params (wire ← C#)**: `expand[]` ← `Expand`, `include[]` ← `Include`
 - **Returns**: `Balance`
+- **Result**: `Task<ApiResult<Balance, GetV1BalancesByIdError>> GetV1BalancesByIdAsResult(GetV1BalancesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1BalancesByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

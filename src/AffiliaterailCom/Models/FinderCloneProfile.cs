@@ -8,8 +8,9 @@ namespace AffiliaterailCom.Models;
 
 public record FinderCloneProfile
 {
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_clone_profile";
+    public string Object { get; private init; } = "finder_clone_profile";
 
     /// <summary>
     /// The creators read, at most ten

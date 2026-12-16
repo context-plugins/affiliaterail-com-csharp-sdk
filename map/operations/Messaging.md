@@ -13,6 +13,7 @@ Accessor: `client.Messaging` · Source: `src/AffiliaterailCom/Api/Messaging.cs` 
   - required: `ProgramId`
 - **Query params (wire ← C#)**: `program_id` ← `ProgramId`
 - **Returns**: `CampaignList`
+- **Result**: `Task<ApiResult<CampaignList, GetV1CampaignsError>> GetV1CampaignsAsResult(GetV1CampaignsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1CampaignsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Messaging` · Source: `src/AffiliaterailCom/Api/Messaging.cs` 
   - required: `Id`, `ProgramId`
 - **Query params (wire ← C#)**: `program_id` ← `ProgramId`
 - **Returns**: `Campaign`
+- **Result**: `Task<ApiResult<Campaign, GetV1CampaignsByIdError>> GetV1CampaignsByIdAsResult(GetV1CampaignsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1CampaignsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.Messaging` · Source: `src/AffiliaterailCom/Api/Messaging.cs` 
   - required: `ProgramId`
 - **Query params (wire ← C#)**: `program_id` ← `ProgramId`
 - **Returns**: `SequenceList`
+- **Result**: `Task<ApiResult<SequenceList, GetV1SequencesError>> GetV1SequencesAsResult(GetV1SequencesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1SequencesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -63,6 +66,7 @@ Accessor: `client.Messaging` · Source: `src/AffiliaterailCom/Api/Messaging.cs` 
 - **Signature**: `PostV1CampaignsByIdSend(PostV1CampaignsByIdSendRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `Campaign`
+- **Result**: `Task<ApiResult<Campaign, PostV1CampaignsByIdSendError>> PostV1CampaignsByIdSendAsResult(PostV1CampaignsByIdSendRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1CampaignsByIdSendError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -80,6 +84,7 @@ Accessor: `client.Messaging` · Source: `src/AffiliaterailCom/Api/Messaging.cs` 
 - **Signature**: `PostV1SequencesByIdPause(PostV1SequencesByIdPauseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `Sequence`
+- **Result**: `Task<ApiResult<Sequence, PostV1SequencesByIdPauseError>> PostV1SequencesByIdPauseAsResult(PostV1SequencesByIdPauseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1SequencesByIdPauseError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -97,6 +102,7 @@ Accessor: `client.Messaging` · Source: `src/AffiliaterailCom/Api/Messaging.cs` 
 - **Signature**: `PostV1SequencesByIdResume(PostV1SequencesByIdResumeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `Sequence`
+- **Result**: `Task<ApiResult<Sequence, PostV1SequencesByIdResumeError>> PostV1SequencesByIdResumeAsResult(PostV1SequencesByIdResumeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1SequencesByIdResumeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

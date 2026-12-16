@@ -18,11 +18,13 @@ public record FinderWebhookDeleted
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_webhook_endpoint";
+    public string Object { get; private init; } = "finder_webhook_endpoint";
 
+    [JsonInclude]
     [JsonPropertyName("deleted")]
-    public bool Deleted { get; } = true;
+    public bool Deleted { get; private init; } = true;
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

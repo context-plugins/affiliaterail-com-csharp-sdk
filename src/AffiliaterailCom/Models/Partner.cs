@@ -24,8 +24,9 @@ public record Partner
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "partner";
+    public string Object { get; private init; } = "partner";
 
     /// <summary>
     /// Prefixed id (<c>prg_…</c>)

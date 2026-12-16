@@ -13,6 +13,7 @@ Accessor: `client.Applications` · Source: `src/AffiliaterailCom/Api/Application
   - required: `ProgramId`
 - **Query params (wire ← C#)**: `program_id` ← `ProgramId`, `limit` ← `Limit`, `starting_after` ← `StartingAfter`, `ending_before` ← `EndingBefore`, `expand[]` ← `Expand`, `include[]` ← `Include`, `status` ← `Status`, `partner_id` ← `PartnerId`
 - **Returns**: `ApplicationList`
+- **Result**: `Task<ApiResult<ApplicationList, GetV1ApplicationsError>> GetV1ApplicationsAsResult(GetV1ApplicationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1ApplicationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.Applications` · Source: `src/AffiliaterailCom/Api/Application
   - required: `Id`
 - **Query params (wire ← C#)**: `expand[]` ← `Expand`, `include[]` ← `Include`
 - **Returns**: `Application`
+- **Result**: `Task<ApiResult<Application, GetV1ApplicationsByIdError>> GetV1ApplicationsByIdAsResult(GetV1ApplicationsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1ApplicationsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -51,6 +53,7 @@ Accessor: `client.Applications` · Source: `src/AffiliaterailCom/Api/Application
 - **Signature**: `PostV1ApplicationsByIdApprove(PostV1ApplicationsByIdApproveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `Application`
+- **Result**: `Task<ApiResult<Application, PostV1ApplicationsByIdApproveError>> PostV1ApplicationsByIdApproveAsResult(PostV1ApplicationsByIdApproveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1ApplicationsByIdApproveError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -67,6 +70,7 @@ Accessor: `client.Applications` · Source: `src/AffiliaterailCom/Api/Application
 - **Signature**: `PostV1ApplicationsByIdReject(PostV1ApplicationsByIdRejectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `Application`
+- **Result**: `Task<ApiResult<Application, PostV1ApplicationsByIdRejectError>> PostV1ApplicationsByIdRejectAsResult(PostV1ApplicationsByIdRejectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1ApplicationsByIdRejectError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

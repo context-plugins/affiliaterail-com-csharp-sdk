@@ -8,8 +8,9 @@ namespace AffiliaterailCom.Models;
 
 public record FinderRestoreResult
 {
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_restore_result";
+    public string Object { get; private init; } = "finder_restore_result";
 
     [JsonPropertyName("restored")]
     public required IReadOnlyList<string> Restored

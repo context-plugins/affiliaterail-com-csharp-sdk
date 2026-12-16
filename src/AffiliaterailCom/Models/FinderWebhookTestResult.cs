@@ -7,8 +7,9 @@ namespace AffiliaterailCom.Models;
 
 public record FinderWebhookTestResult
 {
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_webhook_test";
+    public string Object { get; private init; } = "finder_webhook_test";
 
     /// <summary>
     /// Prefixed id (<c>fwd_…</c>)

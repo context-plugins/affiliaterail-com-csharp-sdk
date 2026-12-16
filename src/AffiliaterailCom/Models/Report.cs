@@ -10,8 +10,9 @@ namespace AffiliaterailCom.Models;
 
 public record Report
 {
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "report";
+    public string Object { get; private init; } = "report";
 
     [JsonPropertyName("dimension")]
     public required Dimension Dimension

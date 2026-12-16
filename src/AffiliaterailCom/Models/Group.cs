@@ -18,8 +18,9 @@ public record Group
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "group";
+    public string Object { get; private init; } = "group";
 
     /// <summary>
     /// Prefixed id (<c>prg_…</c>)

@@ -25,8 +25,9 @@ public record Deleted
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("deleted")]
-    public bool DeletedValue { get; } = true;
+    public bool DeletedValue { get; private init; } = true;
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

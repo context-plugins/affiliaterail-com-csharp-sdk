@@ -13,6 +13,7 @@ Accessor: `client.Risk` · Source: `src/AffiliaterailCom/Api/Risk.cs` · 3 opera
   - required: `ProgramId`
 - **Query params (wire ← C#)**: `program_id` ← `ProgramId`, `status` ← `Status`, `partner_id` ← `PartnerId`, `limit` ← `Limit`, `offset` ← `Offset`
 - **Returns**: `RiskFlagList`
+- **Result**: `Task<ApiResult<RiskFlagList, GetV1RiskFlagsError>> GetV1RiskFlagsAsResult(GetV1RiskFlagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1RiskFlagsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Risk` · Source: `src/AffiliaterailCom/Api/Risk.cs` · 3 opera
 - **Signature**: `GetV1RiskFlagsById(GetV1RiskFlagsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `RiskFlag`
+- **Result**: `Task<ApiResult<RiskFlag, GetV1RiskFlagsByIdError>> GetV1RiskFlagsByIdAsResult(GetV1RiskFlagsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1RiskFlagsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.Risk` · Source: `src/AffiliaterailCom/Api/Risk.cs` · 3 opera
 - **Signature**: `PostV1RiskFlagsByIdResolve(PostV1RiskFlagsByIdResolveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `RiskFlag`
+- **Result**: `Task<ApiResult<RiskFlag, PostV1RiskFlagsByIdResolveError>> PostV1RiskFlagsByIdResolveAsResult(PostV1RiskFlagsByIdResolveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1RiskFlagsByIdResolveError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

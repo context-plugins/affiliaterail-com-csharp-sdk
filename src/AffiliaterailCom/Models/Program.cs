@@ -21,8 +21,9 @@ public record Program
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "program";
+    public string Object { get; private init; } = "program";
 
     [JsonPropertyName("name")]
     public required string Name

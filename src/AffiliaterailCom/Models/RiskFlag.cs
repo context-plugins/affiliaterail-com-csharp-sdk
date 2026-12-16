@@ -22,8 +22,9 @@ public record RiskFlag
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "risk_flag";
+    public string Object { get; private init; } = "risk_flag";
 
     [JsonPropertyName("kind")]
     public required string Kind

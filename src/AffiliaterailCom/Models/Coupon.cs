@@ -18,8 +18,9 @@ public record Coupon
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "coupon";
+    public string Object { get; private init; } = "coupon";
 
     /// <summary>
     /// Prefixed id (<c>prg_…</c>)

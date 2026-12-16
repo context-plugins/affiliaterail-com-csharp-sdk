@@ -8,8 +8,9 @@ namespace AffiliaterailCom.Models;
 
 public record FinderStageResult
 {
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_stage_change";
+    public string Object { get; private init; } = "finder_stage_change";
 
     /// <summary>
     /// Prefixed id (<c>fdi_…</c>)

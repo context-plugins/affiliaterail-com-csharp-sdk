@@ -21,8 +21,9 @@ public record Referral
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "referral";
+    public string Object { get; private init; } = "referral";
 
     /// <summary>
     /// Prefixed id (<c>prg_…</c>)

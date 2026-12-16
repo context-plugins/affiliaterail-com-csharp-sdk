@@ -54,6 +54,32 @@ public sealed class Coupons
             cancellationToken);
 
     /// <summary>
+    /// Delete a coupon
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="Deleted"/> of <see cref="DeleteV1CouponsByIdError"/> instance.</returns>
+    /// <remarks>
+    /// <b>Scope:</b> <c>partners:write</c> (or <c>write</c>)
+    /// </remarks>
+    public Task<ApiResult<Deleted, DeleteV1CouponsByIdError>> DeleteV1CouponsByIdAsResult(DeleteV1CouponsByIdRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/coupons/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<Deleted>(),
+            DeleteV1CouponsByIdError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List coupons
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -71,6 +97,43 @@ public sealed class Coupons
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/coupons"),
+            [],
+            [
+                new Param("program_id", request.ProgramId),
+                new Param("limit", request.Limit),
+                new Param("starting_after", request.StartingAfter),
+                new Param("ending_before", request.EndingBefore),
+                new Param("expand[]", request.Expand),
+                new Param("include[]", request.Include),
+                new Param("partner_id", request.PartnerId),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<CouponList>(),
+            GetV1CouponsError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List coupons
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CouponList"/> of <see cref="GetV1CouponsError"/> instance.</returns>
+    /// <remarks>
+    /// Coupon codes are created by you in your payment processor and registered here so a checkout that used one is attributed to the partner.
+    /// <para>
+    /// <b>Scope:</b> <c>read</c>
+    /// </para>
+    /// </remarks>
+    public Task<ApiResult<CouponList, GetV1CouponsError>> GetV1CouponsAsResult(GetV1CouponsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/coupons"),
             [],
             [
@@ -119,6 +182,32 @@ public sealed class Coupons
             cancellationToken);
 
     /// <summary>
+    /// Retrieve a coupon
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="Coupon"/> of <see cref="GetV1CouponsByIdError"/> instance.</returns>
+    /// <remarks>
+    /// <b>Scope:</b> <c>read</c>
+    /// </remarks>
+    public Task<ApiResult<Coupon, GetV1CouponsByIdError>> GetV1CouponsByIdAsResult(GetV1CouponsByIdRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/coupons/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [new Param("expand[]", request.Expand), new Param("include[]", request.Include)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<Coupon>(),
+            GetV1CouponsByIdError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Create a coupon
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -146,6 +235,32 @@ public sealed class Coupons
             cancellationToken);
 
     /// <summary>
+    /// Create a coupon
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="Coupon"/> of <see cref="PostV1CouponsError"/> instance.</returns>
+    /// <remarks>
+    /// <b>Scope:</b> <c>partners:write</c> (or <c>write</c>)
+    /// </remarks>
+    public Task<ApiResult<Coupon, PostV1CouponsError>> PostV1CouponsAsResult(PostV1CouponsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/coupons"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<Coupon>(),
+            PostV1CouponsError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update a coupon
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -160,6 +275,32 @@ public sealed class Coupons
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/coupons/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<Coupon>(),
+            PostV1CouponsByIdError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update a coupon
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="Coupon"/> of <see cref="PostV1CouponsByIdError"/> instance.</returns>
+    /// <remarks>
+    /// <b>Scope:</b> <c>partners:write</c> (or <c>write</c>)
+    /// </remarks>
+    public Task<ApiResult<Coupon, PostV1CouponsByIdError>> PostV1CouponsByIdAsResult(PostV1CouponsByIdRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/coupons/{id}"),
             [new TemplateParam("id", request.Id)],
             [],

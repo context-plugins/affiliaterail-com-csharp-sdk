@@ -13,6 +13,7 @@ Accessor: `client.Sales` · Source: `src/AffiliaterailCom/Api/Sales.cs` · 4 ope
   - required: `ProgramId`
 - **Query params (wire ← C#)**: `program_id` ← `ProgramId`, `limit` ← `Limit`, `starting_after` ← `StartingAfter`, `ending_before` ← `EndingBefore`, `expand[]` ← `Expand`, `include[]` ← `Include`, `partner_id` ← `PartnerId`, `customer_id` ← `CustomerId`, `occurred_after` ← `OccurredAfter`, `occurred_before` ← `OccurredBefore`, `refunded` ← `Refunded`
 - **Returns**: `SaleList`
+- **Result**: `Task<ApiResult<SaleList, GetV1SalesError>> GetV1SalesAsResult(GetV1SalesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1SalesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.Sales` · Source: `src/AffiliaterailCom/Api/Sales.cs` · 4 ope
   - required: `Id`
 - **Query params (wire ← C#)**: `expand[]` ← `Expand`, `include[]` ← `Include`
 - **Returns**: `Sale`
+- **Result**: `Task<ApiResult<Sale, GetV1SalesByIdError>> GetV1SalesByIdAsResult(GetV1SalesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1SalesByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -51,6 +53,7 @@ Accessor: `client.Sales` · Source: `src/AffiliaterailCom/Api/Sales.cs` · 4 ope
 - **Signature**: `PostV1Sales(PostV1SalesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `SaleWithOutcome`
+- **Result**: `Task<ApiResult<SaleWithOutcome, PostV1SalesError>> PostV1SalesAsResult(PostV1SalesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1SalesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 409, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -68,6 +71,7 @@ Accessor: `client.Sales` · Source: `src/AffiliaterailCom/Api/Sales.cs` · 4 ope
 - **Signature**: `PostV1SalesByIdRefund(PostV1SalesByIdRefundRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `RefundResult`
+- **Result**: `Task<ApiResult<RefundResult, PostV1SalesByIdRefundError>> PostV1SalesByIdRefundAsResult(PostV1SalesByIdRefundRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1SalesByIdRefundError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

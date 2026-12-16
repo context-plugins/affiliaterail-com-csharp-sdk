@@ -5,8 +5,9 @@ namespace AffiliaterailCom.Models;
 
 public record FinderExclusionResult
 {
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_exclusion_result";
+    public string Object { get; private init; } = "finder_exclusion_result";
 
     [JsonPropertyName("added")]
     public required int Added { get; init; }

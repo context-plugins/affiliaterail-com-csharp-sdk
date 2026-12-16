@@ -13,6 +13,7 @@ Accessor: `client.PayoutBatches` · Source: `src/AffiliaterailCom/Api/PayoutBatc
   - required: `ProgramId`
 - **Query params (wire ← C#)**: `program_id` ← `ProgramId`, `limit` ← `Limit`, `starting_after` ← `StartingAfter`, `ending_before` ← `EndingBefore`, `expand[]` ← `Expand`, `include[]` ← `Include`
 - **Returns**: `PayoutBatchList`
+- **Result**: `Task<ApiResult<PayoutBatchList, GetV1PayoutBatchesError>> GetV1PayoutBatchesAsResult(GetV1PayoutBatchesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1PayoutBatchesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.PayoutBatches` · Source: `src/AffiliaterailCom/Api/PayoutBatc
 - **Signature**: `GetV1PayoutBatchesById(GetV1PayoutBatchesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `PayoutBatch`
+- **Result**: `Task<ApiResult<PayoutBatch, GetV1PayoutBatchesByIdError>> GetV1PayoutBatchesByIdAsResult(GetV1PayoutBatchesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1PayoutBatchesByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.PayoutBatches` · Source: `src/AffiliaterailCom/Api/PayoutBatc
 - **Signature**: `PostV1PayoutBatches(PostV1PayoutBatchesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `PayoutBatchRun`
+- **Result**: `Task<ApiResult<PayoutBatchRun, PostV1PayoutBatchesError>> PostV1PayoutBatchesAsResult(PostV1PayoutBatchesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1PayoutBatchesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

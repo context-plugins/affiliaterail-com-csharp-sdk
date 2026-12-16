@@ -6,8 +6,9 @@ namespace AffiliaterailCom.Models;
 
 public record V1WebhookDeliveriesReplayResponse
 {
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "webhook_replay";
+    public string Object { get; private init; } = "webhook_replay";
 
     /// <summary>
     /// The new pending delivery

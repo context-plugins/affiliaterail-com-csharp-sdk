@@ -12,6 +12,7 @@ Accessor: `client.ApiKeys` · Source: `src/AffiliaterailCom/Api/ApiKeys.cs` · 1
 - **Signature**: `PostV1InboundSigning(PostV1InboundSigningRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `InboundSigning`
+- **Result**: `Task<ApiResult<InboundSigning, PostV1InboundSigningError>> PostV1InboundSigningAsResult(PostV1InboundSigningRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1InboundSigningError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

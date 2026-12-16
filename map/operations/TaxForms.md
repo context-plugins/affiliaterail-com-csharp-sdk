@@ -13,6 +13,7 @@ Accessor: `client.TaxForms` · Source: `src/AffiliaterailCom/Api/TaxForms.cs` ·
   - required: `ProgramId`
 - **Query params (wire ← C#)**: `program_id` ← `ProgramId`, `limit` ← `Limit`, `starting_after` ← `StartingAfter`, `ending_before` ← `EndingBefore`, `expand[]` ← `Expand`, `include[]` ← `Include`, `partner_id` ← `PartnerId`, `status` ← `Status`
 - **Returns**: `TaxFormStatusList`
+- **Result**: `Task<ApiResult<TaxFormStatusList, GetV1TaxFormStatusesError>> GetV1TaxFormStatusesAsResult(GetV1TaxFormStatusesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1TaxFormStatusesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.TaxForms` · Source: `src/AffiliaterailCom/Api/TaxForms.cs` ·
   - required: `Id`
 - **Query params (wire ← C#)**: `expand[]` ← `Expand`, `include[]` ← `Include`
 - **Returns**: `TaxFormStatus`
+- **Result**: `Task<ApiResult<TaxFormStatus, GetV1TaxFormStatusesByIdError>> GetV1TaxFormStatusesByIdAsResult(GetV1TaxFormStatusesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1TaxFormStatusesByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

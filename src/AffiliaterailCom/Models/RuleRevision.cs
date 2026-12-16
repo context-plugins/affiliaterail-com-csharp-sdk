@@ -18,8 +18,9 @@ public record RuleRevision
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "rule_revision";
+    public string Object { get; private init; } = "rule_revision";
 
     /// <summary>
     /// Prefixed id (<c>flw_…</c>)

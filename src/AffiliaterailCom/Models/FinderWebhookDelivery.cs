@@ -19,8 +19,9 @@ public record FinderWebhookDelivery
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_webhook_delivery";
+    public string Object { get; private init; } = "finder_webhook_delivery";
 
     /// <summary>
     /// Prefixed id (<c>fwe_…</c>)

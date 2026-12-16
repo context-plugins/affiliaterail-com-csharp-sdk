@@ -62,6 +62,41 @@ public sealed class TaxForms
             cancellationToken);
 
     /// <summary>
+    /// List tax-form statuses
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="TaxFormStatusList"/> of <see cref="GetV1TaxFormStatusesError"/> instance.</returns>
+    /// <remarks>
+    /// <b>Scope:</b> <c>read</c>
+    /// </remarks>
+    public Task<ApiResult<TaxFormStatusList, GetV1TaxFormStatusesError>> GetV1TaxFormStatusesAsResult(GetV1TaxFormStatusesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/tax_form_statuses"),
+            [],
+            [
+                new Param("program_id", request.ProgramId),
+                new Param("limit", request.Limit),
+                new Param("starting_after", request.StartingAfter),
+                new Param("ending_before", request.EndingBefore),
+                new Param("expand[]", request.Expand),
+                new Param("include[]", request.Include),
+                new Param("partner_id", request.PartnerId),
+                new Param("status", request.Status),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<TaxFormStatusList>(),
+            GetV1TaxFormStatusesError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Retrieve a tax-form status
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -76,6 +111,32 @@ public sealed class TaxForms
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/tax_form_statuses/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [new Param("expand[]", request.Expand), new Param("include[]", request.Include)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<TaxFormStatus>(),
+            GetV1TaxFormStatusesByIdError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Retrieve a tax-form status
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="TaxFormStatus"/> of <see cref="GetV1TaxFormStatusesByIdError"/> instance.</returns>
+    /// <remarks>
+    /// <b>Scope:</b> <c>read</c>
+    /// </remarks>
+    public Task<ApiResult<TaxFormStatus, GetV1TaxFormStatusesByIdError>> GetV1TaxFormStatusesByIdAsResult(GetV1TaxFormStatusesByIdRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/tax_form_statuses/{id}"),
             [new TemplateParam("id", request.Id)],
             [new Param("expand[]", request.Expand), new Param("include[]", request.Include)],

@@ -19,8 +19,9 @@ public record Campaign
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "campaign";
+    public string Object { get; private init; } = "campaign";
 
     /// <summary>
     /// Prefixed id (<c>prg_…</c>)

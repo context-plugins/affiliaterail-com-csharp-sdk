@@ -19,8 +19,9 @@ public record FinderSearch
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_search";
+    public string Object { get; private init; } = "finder_search";
 
     /// <summary>
     /// Prefixed id (<c>fbr_…</c>)

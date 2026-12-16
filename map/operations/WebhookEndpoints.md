@@ -12,6 +12,7 @@ Accessor: `client.WebhookEndpoints` · Source: `src/AffiliaterailCom/Api/Webhook
 - **Signature**: `DeleteV1WebhookEndpointsById(DeleteV1WebhookEndpointsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `Deleted`
+- **Result**: `Task<ApiResult<Deleted, DeleteV1WebhookEndpointsByIdError>> DeleteV1WebhookEndpointsByIdAsResult(DeleteV1WebhookEndpointsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteV1WebhookEndpointsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.WebhookEndpoints` · Source: `src/AffiliaterailCom/Api/Webhook
   - required: `ProgramId`
 - **Query params (wire ← C#)**: `program_id` ← `ProgramId`, `limit` ← `Limit`, `starting_after` ← `StartingAfter`, `ending_before` ← `EndingBefore`, `expand[]` ← `Expand`, `include[]` ← `Include`
 - **Returns**: `WebhookEndpointList`
+- **Result**: `Task<ApiResult<WebhookEndpointList, GetV1WebhookEndpointsError>> GetV1WebhookEndpointsAsResult(GetV1WebhookEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1WebhookEndpointsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.WebhookEndpoints` · Source: `src/AffiliaterailCom/Api/Webhook
 - **Signature**: `GetV1WebhookEndpointsById(GetV1WebhookEndpointsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `WebhookEndpoint`
+- **Result**: `Task<ApiResult<WebhookEndpoint, GetV1WebhookEndpointsByIdError>> GetV1WebhookEndpointsByIdAsResult(GetV1WebhookEndpointsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1WebhookEndpointsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -63,6 +66,7 @@ Accessor: `client.WebhookEndpoints` · Source: `src/AffiliaterailCom/Api/Webhook
 - **Signature**: `GetV1WebhookEndpointsByIdDeliveries(GetV1WebhookEndpointsByIdDeliveriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `V1WebhookEndpointsDeliveriesResponse`
+- **Result**: `Task<ApiResult<V1WebhookEndpointsDeliveriesResponse, GetV1WebhookEndpointsByIdDeliveriesError>> GetV1WebhookEndpointsByIdDeliveriesAsResult(GetV1WebhookEndpointsByIdDeliveriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1WebhookEndpointsByIdDeliveriesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -78,6 +82,7 @@ Accessor: `client.WebhookEndpoints` · Source: `src/AffiliaterailCom/Api/Webhook
 - **Auth**: `options.BearerAuth`
 - **Signature**: `GetV1WebhookEvents(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `V1WebhookEventsResponse`
+- **Result**: `Task<ApiResult<V1WebhookEventsResponse, GetV1WebhookEventsError>> GetV1WebhookEventsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1WebhookEventsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -93,6 +98,7 @@ Accessor: `client.WebhookEndpoints` · Source: `src/AffiliaterailCom/Api/Webhook
 - **Signature**: `PostV1WebhookDeliveriesByIdReplay(PostV1WebhookDeliveriesByIdReplayRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `V1WebhookDeliveriesReplayResponse`
+- **Result**: `Task<ApiResult<V1WebhookDeliveriesReplayResponse, PostV1WebhookDeliveriesByIdReplayError>> PostV1WebhookDeliveriesByIdReplayAsResult(PostV1WebhookDeliveriesByIdReplayRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1WebhookDeliveriesByIdReplayError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -109,6 +115,7 @@ Accessor: `client.WebhookEndpoints` · Source: `src/AffiliaterailCom/Api/Webhook
 - **Signature**: `PostV1WebhookEndpoints(PostV1WebhookEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `WebhookEndpoint`
+- **Result**: `Task<ApiResult<WebhookEndpoint, PostV1WebhookEndpointsError>> PostV1WebhookEndpointsAsResult(PostV1WebhookEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1WebhookEndpointsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -126,6 +133,7 @@ Accessor: `client.WebhookEndpoints` · Source: `src/AffiliaterailCom/Api/Webhook
 - **Signature**: `PostV1WebhookEndpointsById(PostV1WebhookEndpointsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `WebhookEndpoint`
+- **Result**: `Task<ApiResult<WebhookEndpoint, PostV1WebhookEndpointsByIdError>> PostV1WebhookEndpointsByIdAsResult(PostV1WebhookEndpointsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1WebhookEndpointsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -143,6 +151,7 @@ Accessor: `client.WebhookEndpoints` · Source: `src/AffiliaterailCom/Api/Webhook
 - **Signature**: `PostV1WebhookEndpointsByIdPing(PostV1WebhookEndpointsByIdPingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `V1WebhookEndpointsPingResponse`
+- **Result**: `Task<ApiResult<V1WebhookEndpointsPingResponse, PostV1WebhookEndpointsByIdPingError>> PostV1WebhookEndpointsByIdPingAsResult(PostV1WebhookEndpointsByIdPingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1WebhookEndpointsByIdPingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -160,6 +169,7 @@ Accessor: `client.WebhookEndpoints` · Source: `src/AffiliaterailCom/Api/Webhook
 - **Signature**: `PostV1WebhookEndpointsByIdRotateSecret(PostV1WebhookEndpointsByIdRotateSecretRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `WebhookEndpoint`
+- **Result**: `Task<ApiResult<WebhookEndpoint, PostV1WebhookEndpointsByIdRotateSecretError>> PostV1WebhookEndpointsByIdRotateSecretAsResult(PostV1WebhookEndpointsByIdRotateSecretRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1WebhookEndpointsByIdRotateSecretError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

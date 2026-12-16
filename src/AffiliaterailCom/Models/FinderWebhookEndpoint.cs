@@ -21,8 +21,9 @@ public record FinderWebhookEndpoint
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_webhook_endpoint";
+    public string Object { get; private init; } = "finder_webhook_endpoint";
 
     [JsonPropertyName("url")]
     public required string Url

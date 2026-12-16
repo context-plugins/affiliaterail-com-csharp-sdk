@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -54,6 +54,33 @@ catch (ApiException<PostV1InboundSigningError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ApiKeys.PostV1InboundSigningAsResult(new PostV1InboundSigningRequest
+{
+    Body = new InboundSigningUpdate { Required = true },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type InboundSigning
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -72,6 +99,8 @@ catch (ApiException<PostV1InboundSigningError> ex)
 **OnSuccess**: <code>[InboundSigning](src/AffiliaterailCom/Models/InboundSigning.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1InboundSigningError](src/AffiliaterailCom/Errors/PostV1InboundSigningError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;InboundSigning, PostV1InboundSigningError&gt;&gt; PostV1InboundSigningAsResult(PostV1InboundSigningRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -130,6 +159,34 @@ catch (ApiException<GetV1ApplicationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.GetV1ApplicationsAsResult(new GetV1ApplicationsRequest
+{
+    ProgramId = "prg_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApplicationList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -148,6 +205,8 @@ catch (ApiException<GetV1ApplicationsError> ex)
 **OnSuccess**: <code>[ApplicationList](src/AffiliaterailCom/Models/ApplicationList.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1ApplicationsError](src/AffiliaterailCom/Errors/GetV1ApplicationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApplicationList, GetV1ApplicationsError&gt;&gt; GetV1ApplicationsAsResult(GetV1ApplicationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -199,6 +258,33 @@ catch (ApiException<GetV1ApplicationsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.GetV1ApplicationsByIdAsResult(new GetV1ApplicationsByIdRequest
+{
+    Id = "app_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Application
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -217,6 +303,8 @@ catch (ApiException<GetV1ApplicationsByIdError> ex)
 **OnSuccess**: <code>[Application](src/AffiliaterailCom/Models/Application.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1ApplicationsByIdError](src/AffiliaterailCom/Errors/GetV1ApplicationsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Application, GetV1ApplicationsByIdError&gt;&gt; GetV1ApplicationsByIdAsResult(GetV1ApplicationsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -270,6 +358,33 @@ catch (ApiException<PostV1ApplicationsByIdApproveError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.PostV1ApplicationsByIdApproveAsResult(new PostV1ApplicationsByIdApproveRequest
+{
+    Id = "app_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Application
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -288,6 +403,8 @@ catch (ApiException<PostV1ApplicationsByIdApproveError> ex)
 **OnSuccess**: <code>[Application](src/AffiliaterailCom/Models/Application.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1ApplicationsByIdApproveError](src/AffiliaterailCom/Errors/PostV1ApplicationsByIdApproveError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Application, PostV1ApplicationsByIdApproveError&gt;&gt; PostV1ApplicationsByIdApproveAsResult(PostV1ApplicationsByIdApproveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -341,6 +458,33 @@ catch (ApiException<PostV1ApplicationsByIdRejectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Applications.PostV1ApplicationsByIdRejectAsResult(new PostV1ApplicationsByIdRejectRequest
+{
+    Id = "app_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Application
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -359,6 +503,8 @@ catch (ApiException<PostV1ApplicationsByIdRejectError> ex)
 **OnSuccess**: <code>[Application](src/AffiliaterailCom/Models/Application.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1ApplicationsByIdRejectError](src/AffiliaterailCom/Errors/PostV1ApplicationsByIdRejectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Application, PostV1ApplicationsByIdRejectError&gt;&gt; PostV1ApplicationsByIdRejectAsResult(PostV1ApplicationsByIdRejectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -417,6 +563,34 @@ catch (ApiException<GetV1BalancesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Balances.GetV1BalancesAsResult(new GetV1BalancesRequest
+{
+    ProgramId = "prg_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BalanceList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -435,6 +609,8 @@ catch (ApiException<GetV1BalancesError> ex)
 **OnSuccess**: <code>[BalanceList](src/AffiliaterailCom/Models/BalanceList.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1BalancesError](src/AffiliaterailCom/Errors/GetV1BalancesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BalanceList, GetV1BalancesError&gt;&gt; GetV1BalancesAsResult(GetV1BalancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -486,6 +662,33 @@ catch (ApiException<GetV1BalancesByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Balances.GetV1BalancesByIdAsResult(new GetV1BalancesByIdRequest
+{
+    Id = "bal_part_7uSyy9FqVLCFWrdPeZaK_USD",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Balance
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -504,6 +707,8 @@ catch (ApiException<GetV1BalancesByIdError> ex)
 **OnSuccess**: <code>[Balance](src/AffiliaterailCom/Models/Balance.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1BalancesByIdError](src/AffiliaterailCom/Errors/GetV1BalancesByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Balance, GetV1BalancesByIdError&gt;&gt; GetV1BalancesByIdAsResult(GetV1BalancesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -560,6 +765,34 @@ catch (ApiException<GetV1ClicksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clicks.GetV1ClicksAsResult(new GetV1ClicksRequest
+{
+    ProgramId = "prg_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ClickList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -578,6 +811,8 @@ catch (ApiException<GetV1ClicksError> ex)
 **OnSuccess**: <code>[ClickList](src/AffiliaterailCom/Models/ClickList.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1ClicksError](src/AffiliaterailCom/Errors/GetV1ClicksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ClickList, GetV1ClicksError&gt;&gt; GetV1ClicksAsResult(GetV1ClicksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -626,6 +861,33 @@ catch (ApiException<GetV1ClicksByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clicks.GetV1ClicksByIdAsResult(new GetV1ClicksByIdRequest
+{
+    Id = "clk_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Click
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -644,6 +906,8 @@ catch (ApiException<GetV1ClicksByIdError> ex)
 **OnSuccess**: <code>[Click](src/AffiliaterailCom/Models/Click.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1ClicksByIdError](src/AffiliaterailCom/Errors/GetV1ClicksByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Click, GetV1ClicksByIdError&gt;&gt; GetV1ClicksByIdAsResult(GetV1ClicksByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -703,6 +967,39 @@ catch (ApiException<PostV1ClicksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clicks.PostV1ClicksAsResult(new PostV1ClicksRequest
+{
+    Body = new ClickCreate
+    {
+        ProgramId = "some example string",
+        Value = "some example string",
+        LandingUrl = "https://example.com",
+        VisitorToken = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Click
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -721,6 +1018,8 @@ catch (ApiException<PostV1ClicksError> ex)
 **OnSuccess**: <code>[Click](src/AffiliaterailCom/Models/Click.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1ClicksError](src/AffiliaterailCom/Errors/PostV1ClicksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Click, PostV1ClicksError&gt;&gt; PostV1ClicksAsResult(PostV1ClicksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -778,6 +1077,33 @@ catch (ApiException<DeleteV1RulesByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CommissionRules.DeleteV1RulesByIdAsResult(new DeleteV1RulesByIdRequest
+{
+    Id = "flw_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Deleted
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -796,6 +1122,8 @@ catch (ApiException<DeleteV1RulesByIdError> ex)
 **OnSuccess**: <code>[Deleted](src/AffiliaterailCom/Models/Deleted.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[DeleteV1RulesByIdError](src/AffiliaterailCom/Errors/DeleteV1RulesByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Deleted, DeleteV1RulesByIdError&gt;&gt; DeleteV1RulesByIdAsResult(DeleteV1RulesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -850,6 +1178,34 @@ catch (ApiException<GetV1RulesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CommissionRules.GetV1RulesAsResult(new GetV1RulesRequest
+{
+    ProgramId = "prg_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RuleList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -868,6 +1224,8 @@ catch (ApiException<GetV1RulesError> ex)
 **OnSuccess**: <code>[RuleList](src/AffiliaterailCom/Models/RuleList.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1RulesError](src/AffiliaterailCom/Errors/GetV1RulesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RuleList, GetV1RulesError&gt;&gt; GetV1RulesAsResult(GetV1RulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -919,6 +1277,33 @@ catch (ApiException<GetV1RulesByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CommissionRules.GetV1RulesByIdAsResult(new GetV1RulesByIdRequest
+{
+    Id = "flw_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Rule
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -937,6 +1322,8 @@ catch (ApiException<GetV1RulesByIdError> ex)
 **OnSuccess**: <code>[Rule](src/AffiliaterailCom/Models/Rule.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1RulesByIdError](src/AffiliaterailCom/Errors/GetV1RulesByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Rule, GetV1RulesByIdError&gt;&gt; GetV1RulesByIdAsResult(GetV1RulesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -991,6 +1378,34 @@ catch (ApiException<GetV1RulesByIdRevisionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CommissionRules.GetV1RulesByIdRevisionsAsResult(new GetV1RulesByIdRevisionsRequest
+{
+    Id = "flw_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RuleRevisionList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1009,6 +1424,8 @@ catch (ApiException<GetV1RulesByIdRevisionsError> ex)
 **OnSuccess**: <code>[RuleRevisionList](src/AffiliaterailCom/Models/RuleRevisionList.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1RulesByIdRevisionsError](src/AffiliaterailCom/Errors/GetV1RulesByIdRevisionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RuleRevisionList, GetV1RulesByIdRevisionsError&gt;&gt; GetV1RulesByIdRevisionsAsResult(GetV1RulesByIdRevisionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1062,6 +1479,33 @@ catch (ApiException<PostV1RulesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CommissionRules.PostV1RulesAsResult(new PostV1RulesRequest
+{
+    Body = new RuleCreate { ProgramId = "some example string", Name = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Rule
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1080,6 +1524,8 @@ catch (ApiException<PostV1RulesError> ex)
 **OnSuccess**: <code>[Rule](src/AffiliaterailCom/Models/Rule.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1RulesError](src/AffiliaterailCom/Errors/PostV1RulesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Rule, PostV1RulesError&gt;&gt; PostV1RulesAsResult(PostV1RulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1134,6 +1580,34 @@ catch (ApiException<PostV1RulesByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CommissionRules.PostV1RulesByIdAsResult(new PostV1RulesByIdRequest
+{
+    Id = "flw_7uSyy9FqVLCFWrdPeZaK",
+    Body = new RuleUpdate(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Rule
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1152,6 +1626,8 @@ catch (ApiException<PostV1RulesByIdError> ex)
 **OnSuccess**: <code>[Rule](src/AffiliaterailCom/Models/Rule.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1RulesByIdError](src/AffiliaterailCom/Errors/PostV1RulesByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Rule, PostV1RulesByIdError&gt;&gt; PostV1RulesByIdAsResult(PostV1RulesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1210,6 +1686,34 @@ catch (ApiException<GetV1CommissionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Commissions.GetV1CommissionsAsResult(new GetV1CommissionsRequest
+{
+    ProgramId = "prg_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CommissionList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1228,6 +1732,8 @@ catch (ApiException<GetV1CommissionsError> ex)
 **OnSuccess**: <code>[CommissionList](src/AffiliaterailCom/Models/CommissionList.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1CommissionsError](src/AffiliaterailCom/Errors/GetV1CommissionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CommissionList, GetV1CommissionsError&gt;&gt; GetV1CommissionsAsResult(GetV1CommissionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1279,6 +1785,33 @@ catch (ApiException<GetV1CommissionsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Commissions.GetV1CommissionsByIdAsResult(new GetV1CommissionsByIdRequest
+{
+    Id = "com_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Commission
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1297,6 +1830,8 @@ catch (ApiException<GetV1CommissionsByIdError> ex)
 **OnSuccess**: <code>[Commission](src/AffiliaterailCom/Models/Commission.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1CommissionsByIdError](src/AffiliaterailCom/Errors/GetV1CommissionsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Commission, GetV1CommissionsByIdError&gt;&gt; GetV1CommissionsByIdAsResult(GetV1CommissionsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1353,6 +1888,36 @@ catch (ApiException<GetV1CommissionsMaturingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Commissions.GetV1CommissionsMaturingAsResult(new GetV1CommissionsMaturingRequest
+{
+    ProgramId = "prg_7uSyy9FqVLCFWrdPeZaK",
+    From = "some example string",
+    To = "some example string",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MaturingCommissionList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1371,6 +1936,8 @@ catch (ApiException<GetV1CommissionsMaturingError> ex)
 **OnSuccess**: <code>[MaturingCommissionList](src/AffiliaterailCom/Models/MaturingCommissionList.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1CommissionsMaturingError](src/AffiliaterailCom/Errors/GetV1CommissionsMaturingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MaturingCommissionList, GetV1CommissionsMaturingError&gt;&gt; GetV1CommissionsMaturingAsResult(GetV1CommissionsMaturingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1430,6 +1997,39 @@ catch (ApiException<PostV1CommissionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Commissions.PostV1CommissionsAsResult(new PostV1CommissionsRequest
+{
+    Body = new CommissionCreate
+    {
+        ProgramId = "some example string",
+        PartnerId = "some example string",
+        AmountMinor = 1,
+        Reason = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Commission
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1448,6 +2048,8 @@ catch (ApiException<PostV1CommissionsError> ex)
 **OnSuccess**: <code>[Commission](src/AffiliaterailCom/Models/Commission.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1CommissionsError](src/AffiliaterailCom/Errors/PostV1CommissionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Commission, PostV1CommissionsError&gt;&gt; PostV1CommissionsAsResult(PostV1CommissionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1501,6 +2103,33 @@ catch (ApiException<PostV1CommissionsByIdApproveError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Commissions.PostV1CommissionsByIdApproveAsResult(new PostV1CommissionsByIdApproveRequest
+{
+    Id = "com_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Commission
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1519,6 +2148,8 @@ catch (ApiException<PostV1CommissionsByIdApproveError> ex)
 **OnSuccess**: <code>[Commission](src/AffiliaterailCom/Models/Commission.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1CommissionsByIdApproveError](src/AffiliaterailCom/Errors/PostV1CommissionsByIdApproveError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Commission, PostV1CommissionsByIdApproveError&gt;&gt; PostV1CommissionsByIdApproveAsResult(PostV1CommissionsByIdApproveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1573,6 +2204,34 @@ catch (ApiException<PostV1CommissionsByIdRejectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Commissions.PostV1CommissionsByIdRejectAsResult(new PostV1CommissionsByIdRejectRequest
+{
+    Id = "com_7uSyy9FqVLCFWrdPeZaK",
+    Body = new CommissionReject { Reason = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Commission
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1591,6 +2250,8 @@ catch (ApiException<PostV1CommissionsByIdRejectError> ex)
 **OnSuccess**: <code>[Commission](src/AffiliaterailCom/Models/Commission.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1CommissionsByIdRejectError](src/AffiliaterailCom/Errors/PostV1CommissionsByIdRejectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Commission, PostV1CommissionsByIdRejectError&gt;&gt; PostV1CommissionsByIdRejectAsResult(PostV1CommissionsByIdRejectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1646,6 +2307,33 @@ catch (ApiException<DeleteV1CouponsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coupons.DeleteV1CouponsByIdAsResult(new DeleteV1CouponsByIdRequest
+{
+    Id = "cpn_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Deleted
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1664,6 +2352,8 @@ catch (ApiException<DeleteV1CouponsByIdError> ex)
 **OnSuccess**: <code>[Deleted](src/AffiliaterailCom/Models/Deleted.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[DeleteV1CouponsByIdError](src/AffiliaterailCom/Errors/DeleteV1CouponsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Deleted, DeleteV1CouponsByIdError&gt;&gt; DeleteV1CouponsByIdAsResult(DeleteV1CouponsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1718,6 +2408,34 @@ catch (ApiException<GetV1CouponsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coupons.GetV1CouponsAsResult(new GetV1CouponsRequest
+{
+    ProgramId = "prg_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CouponList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1736,6 +2454,8 @@ catch (ApiException<GetV1CouponsError> ex)
 **OnSuccess**: <code>[CouponList](src/AffiliaterailCom/Models/CouponList.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1CouponsError](src/AffiliaterailCom/Errors/GetV1CouponsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CouponList, GetV1CouponsError&gt;&gt; GetV1CouponsAsResult(GetV1CouponsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1787,6 +2507,33 @@ catch (ApiException<GetV1CouponsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coupons.GetV1CouponsByIdAsResult(new GetV1CouponsByIdRequest
+{
+    Id = "cpn_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Coupon
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1805,6 +2552,8 @@ catch (ApiException<GetV1CouponsByIdError> ex)
 **OnSuccess**: <code>[Coupon](src/AffiliaterailCom/Models/Coupon.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1CouponsByIdError](src/AffiliaterailCom/Errors/GetV1CouponsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Coupon, GetV1CouponsByIdError&gt;&gt; GetV1CouponsByIdAsResult(GetV1CouponsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1856,6 +2605,33 @@ catch (ApiException<PostV1CouponsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coupons.PostV1CouponsAsResult(new PostV1CouponsRequest
+{
+    Body = new CouponCreate { ProgramId = "some example string", Code = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Coupon
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1874,6 +2650,8 @@ catch (ApiException<PostV1CouponsError> ex)
 **OnSuccess**: <code>[Coupon](src/AffiliaterailCom/Models/Coupon.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1CouponsError](src/AffiliaterailCom/Errors/PostV1CouponsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Coupon, PostV1CouponsError&gt;&gt; PostV1CouponsAsResult(PostV1CouponsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1926,6 +2704,34 @@ catch (ApiException<PostV1CouponsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Coupons.PostV1CouponsByIdAsResult(new PostV1CouponsByIdRequest
+{
+    Id = "cpn_7uSyy9FqVLCFWrdPeZaK",
+    Body = new CouponUpdate(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Coupon
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1944,6 +2750,8 @@ catch (ApiException<PostV1CouponsByIdError> ex)
 **OnSuccess**: <code>[Coupon](src/AffiliaterailCom/Models/Coupon.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1CouponsByIdError](src/AffiliaterailCom/Errors/PostV1CouponsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Coupon, PostV1CouponsByIdError&gt;&gt; PostV1CouponsByIdAsResult(PostV1CouponsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2001,6 +2809,33 @@ catch (ApiException<DeleteV1CustomersByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Customers.DeleteV1CustomersByIdAsResult(new DeleteV1CustomersByIdRequest
+{
+    Id = "cus_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Deleted
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2019,6 +2854,8 @@ catch (ApiException<DeleteV1CustomersByIdError> ex)
 **OnSuccess**: <code>[Deleted](src/AffiliaterailCom/Models/Deleted.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[DeleteV1CustomersByIdError](src/AffiliaterailCom/Errors/DeleteV1CustomersByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Deleted, DeleteV1CustomersByIdError&gt;&gt; DeleteV1CustomersByIdAsResult(DeleteV1CustomersByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2073,6 +2910,34 @@ catch (ApiException<GetV1CustomersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Customers.GetV1CustomersAsResult(new GetV1CustomersRequest
+{
+    ProgramId = "prg_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CustomerList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2091,6 +2956,8 @@ catch (ApiException<GetV1CustomersError> ex)
 **OnSuccess**: <code>[CustomerList](src/AffiliaterailCom/Models/CustomerList.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1CustomersError](src/AffiliaterailCom/Errors/GetV1CustomersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CustomerList, GetV1CustomersError&gt;&gt; GetV1CustomersAsResult(GetV1CustomersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2142,6 +3009,33 @@ catch (ApiException<GetV1CustomersByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Customers.GetV1CustomersByIdAsResult(new GetV1CustomersByIdRequest
+{
+    Id = "cus_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Customer
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2160,6 +3054,8 @@ catch (ApiException<GetV1CustomersByIdError> ex)
 **OnSuccess**: <code>[Customer](src/AffiliaterailCom/Models/Customer.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1CustomersByIdError](src/AffiliaterailCom/Errors/GetV1CustomersByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Customer, GetV1CustomersByIdError&gt;&gt; GetV1CustomersByIdAsResult(GetV1CustomersByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2213,6 +3109,33 @@ catch (ApiException<PostV1CustomersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Customers.PostV1CustomersAsResult(new PostV1CustomersRequest
+{
+    Body = new CustomerCreate { ProgramId = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Customer
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2231,6 +3154,8 @@ catch (ApiException<PostV1CustomersError> ex)
 **OnSuccess**: <code>[Customer](src/AffiliaterailCom/Models/Customer.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1CustomersError](src/AffiliaterailCom/Errors/PostV1CustomersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Customer, PostV1CustomersError&gt;&gt; PostV1CustomersAsResult(PostV1CustomersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2285,6 +3210,34 @@ catch (ApiException<PostV1CustomersByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Customers.PostV1CustomersByIdAsResult(new PostV1CustomersByIdRequest
+{
+    Id = "cus_7uSyy9FqVLCFWrdPeZaK",
+    Body = new CustomerUpdate(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Customer
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2303,6 +3256,8 @@ catch (ApiException<PostV1CustomersByIdError> ex)
 **OnSuccess**: <code>[Customer](src/AffiliaterailCom/Models/Customer.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1CustomersByIdError](src/AffiliaterailCom/Errors/PostV1CustomersByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Customer, PostV1CustomersByIdError&gt;&gt; PostV1CustomersByIdAsResult(PostV1CustomersByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2360,6 +3315,33 @@ catch (ApiException<DeleteV1GroupsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Groups.DeleteV1GroupsByIdAsResult(new DeleteV1GroupsByIdRequest
+{
+    Id = "grp_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Deleted
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2378,6 +3360,8 @@ catch (ApiException<DeleteV1GroupsByIdError> ex)
 **OnSuccess**: <code>[Deleted](src/AffiliaterailCom/Models/Deleted.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[DeleteV1GroupsByIdError](src/AffiliaterailCom/Errors/DeleteV1GroupsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Deleted, DeleteV1GroupsByIdError&gt;&gt; DeleteV1GroupsByIdAsResult(DeleteV1GroupsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2432,6 +3416,34 @@ catch (ApiException<GetV1GroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Groups.GetV1GroupsAsResult(new GetV1GroupsRequest
+{
+    ProgramId = "prg_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GroupList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2450,6 +3462,8 @@ catch (ApiException<GetV1GroupsError> ex)
 **OnSuccess**: <code>[GroupList](src/AffiliaterailCom/Models/GroupList.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1GroupsError](src/AffiliaterailCom/Errors/GetV1GroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GroupList, GetV1GroupsError&gt;&gt; GetV1GroupsAsResult(GetV1GroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2498,6 +3512,33 @@ catch (ApiException<GetV1GroupsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Groups.GetV1GroupsByIdAsResult(new GetV1GroupsByIdRequest
+{
+    Id = "grp_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Group
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2516,6 +3557,8 @@ catch (ApiException<GetV1GroupsByIdError> ex)
 **OnSuccess**: <code>[Group](src/AffiliaterailCom/Models/Group.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1GroupsByIdError](src/AffiliaterailCom/Errors/GetV1GroupsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Group, GetV1GroupsByIdError&gt;&gt; GetV1GroupsByIdAsResult(GetV1GroupsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2567,6 +3610,33 @@ catch (ApiException<PostV1GroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Groups.PostV1GroupsAsResult(new PostV1GroupsRequest
+{
+    Body = new GroupCreate { ProgramId = "some example string", Name = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Group
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2585,6 +3655,8 @@ catch (ApiException<PostV1GroupsError> ex)
 **OnSuccess**: <code>[Group](src/AffiliaterailCom/Models/Group.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1GroupsError](src/AffiliaterailCom/Errors/PostV1GroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Group, PostV1GroupsError&gt;&gt; PostV1GroupsAsResult(PostV1GroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2639,6 +3711,34 @@ catch (ApiException<PostV1GroupsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Groups.PostV1GroupsByIdAsResult(new PostV1GroupsByIdRequest
+{
+    Id = "grp_7uSyy9FqVLCFWrdPeZaK",
+    Body = new GroupUpdate(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Group
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2657,6 +3757,8 @@ catch (ApiException<PostV1GroupsByIdError> ex)
 **OnSuccess**: <code>[Group](src/AffiliaterailCom/Models/Group.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1GroupsByIdError](src/AffiliaterailCom/Errors/PostV1GroupsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Group, PostV1GroupsByIdError&gt;&gt; PostV1GroupsByIdAsResult(PostV1GroupsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2714,6 +3816,33 @@ catch (ApiException<DeleteV1LinksByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Links.DeleteV1LinksByIdAsResult(new DeleteV1LinksByIdRequest
+{
+    Id = "lnk_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Deleted
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2732,6 +3861,8 @@ catch (ApiException<DeleteV1LinksByIdError> ex)
 **OnSuccess**: <code>[Deleted](src/AffiliaterailCom/Models/Deleted.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[DeleteV1LinksByIdError](src/AffiliaterailCom/Errors/DeleteV1LinksByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Deleted, DeleteV1LinksByIdError&gt;&gt; DeleteV1LinksByIdAsResult(DeleteV1LinksByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2784,6 +3915,34 @@ catch (ApiException<GetV1LinksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Links.GetV1LinksAsResult(new GetV1LinksRequest
+{
+    ProgramId = "prg_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type LinkList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2802,6 +3961,8 @@ catch (ApiException<GetV1LinksError> ex)
 **OnSuccess**: <code>[LinkList](src/AffiliaterailCom/Models/LinkList.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1LinksError](src/AffiliaterailCom/Errors/GetV1LinksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;LinkList, GetV1LinksError&gt;&gt; GetV1LinksAsResult(GetV1LinksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2850,6 +4011,30 @@ catch (ApiException<GetV1LinksByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Links.GetV1LinksByIdAsResult(new GetV1LinksByIdRequest { Id = "lnk_7uSyy9FqVLCFWrdPeZaK" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Link
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2868,6 +4053,8 @@ catch (ApiException<GetV1LinksByIdError> ex)
 **OnSuccess**: <code>[Link](src/AffiliaterailCom/Models/Link.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1LinksByIdError](src/AffiliaterailCom/Errors/GetV1LinksByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Link, GetV1LinksByIdError&gt;&gt; GetV1LinksByIdAsResult(GetV1LinksByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2926,6 +4113,38 @@ catch (ApiException<PostV1LinksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Links.PostV1LinksAsResult(new PostV1LinksRequest
+{
+    Body = new LinkCreate
+    {
+        ProgramId = "some example string",
+        PartnerId = "some example string",
+        DestinationUrl = "https://example.com",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Link
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2944,6 +4163,8 @@ catch (ApiException<PostV1LinksError> ex)
 **OnSuccess**: <code>[Link](src/AffiliaterailCom/Models/Link.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1LinksError](src/AffiliaterailCom/Errors/PostV1LinksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Link, PostV1LinksError&gt;&gt; PostV1LinksAsResult(PostV1LinksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2998,6 +4219,34 @@ catch (ApiException<PostV1LinksByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Links.PostV1LinksByIdAsResult(new PostV1LinksByIdRequest
+{
+    Id = "lnk_7uSyy9FqVLCFWrdPeZaK",
+    Body = new LinkUpdate(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Link
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3016,6 +4265,8 @@ catch (ApiException<PostV1LinksByIdError> ex)
 **OnSuccess**: <code>[Link](src/AffiliaterailCom/Models/Link.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1LinksByIdError](src/AffiliaterailCom/Errors/PostV1LinksByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Link, PostV1LinksByIdError&gt;&gt; PostV1LinksByIdAsResult(PostV1LinksByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3073,6 +4324,33 @@ catch (ApiException<GetV1CampaignsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Messaging.GetV1CampaignsAsResult(new GetV1CampaignsRequest
+{
+    ProgramId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CampaignList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3091,6 +4369,8 @@ catch (ApiException<GetV1CampaignsError> ex)
 **OnSuccess**: <code>[CampaignList](src/AffiliaterailCom/Models/CampaignList.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1CampaignsError](src/AffiliaterailCom/Errors/GetV1CampaignsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CampaignList, GetV1CampaignsError&gt;&gt; GetV1CampaignsAsResult(GetV1CampaignsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3143,6 +4423,34 @@ catch (ApiException<GetV1CampaignsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Messaging.GetV1CampaignsByIdAsResult(new GetV1CampaignsByIdRequest
+{
+    Id = "some example string",
+    ProgramId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Campaign
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3161,6 +4469,8 @@ catch (ApiException<GetV1CampaignsByIdError> ex)
 **OnSuccess**: <code>[Campaign](src/AffiliaterailCom/Models/Campaign.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1CampaignsByIdError](src/AffiliaterailCom/Errors/GetV1CampaignsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Campaign, GetV1CampaignsByIdError&gt;&gt; GetV1CampaignsByIdAsResult(GetV1CampaignsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3214,6 +4524,33 @@ catch (ApiException<GetV1SequencesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Messaging.GetV1SequencesAsResult(new GetV1SequencesRequest
+{
+    ProgramId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SequenceList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3232,6 +4569,8 @@ catch (ApiException<GetV1SequencesError> ex)
 **OnSuccess**: <code>[SequenceList](src/AffiliaterailCom/Models/SequenceList.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1SequencesError](src/AffiliaterailCom/Errors/GetV1SequencesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SequenceList, GetV1SequencesError&gt;&gt; GetV1SequencesAsResult(GetV1SequencesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3286,6 +4625,34 @@ catch (ApiException<PostV1CampaignsByIdSendError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Messaging.PostV1CampaignsByIdSendAsResult(new PostV1CampaignsByIdSendRequest
+{
+    Id = "some example string",
+    Body = new CampaignSend { ProgramId = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Campaign
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3304,6 +4671,8 @@ catch (ApiException<PostV1CampaignsByIdSendError> ex)
 **OnSuccess**: <code>[Campaign](src/AffiliaterailCom/Models/Campaign.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1CampaignsByIdSendError](src/AffiliaterailCom/Errors/PostV1CampaignsByIdSendError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Campaign, PostV1CampaignsByIdSendError&gt;&gt; PostV1CampaignsByIdSendAsResult(PostV1CampaignsByIdSendRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3358,6 +4727,34 @@ catch (ApiException<PostV1SequencesByIdPauseError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Messaging.PostV1SequencesByIdPauseAsResult(new PostV1SequencesByIdPauseRequest
+{
+    Id = "some example string",
+    Body = new SequenceAction { ProgramId = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Sequence
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3376,6 +4773,8 @@ catch (ApiException<PostV1SequencesByIdPauseError> ex)
 **OnSuccess**: <code>[Sequence](src/AffiliaterailCom/Models/Sequence.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1SequencesByIdPauseError](src/AffiliaterailCom/Errors/PostV1SequencesByIdPauseError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Sequence, PostV1SequencesByIdPauseError&gt;&gt; PostV1SequencesByIdPauseAsResult(PostV1SequencesByIdPauseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3430,6 +4829,34 @@ catch (ApiException<PostV1SequencesByIdResumeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Messaging.PostV1SequencesByIdResumeAsResult(new PostV1SequencesByIdResumeRequest
+{
+    Id = "some example string",
+    Body = new SequenceResume { ProgramId = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Sequence
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3448,6 +4875,8 @@ catch (ApiException<PostV1SequencesByIdResumeError> ex)
 **OnSuccess**: <code>[Sequence](src/AffiliaterailCom/Models/Sequence.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1SequencesByIdResumeError](src/AffiliaterailCom/Errors/PostV1SequencesByIdResumeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Sequence, PostV1SequencesByIdResumeError&gt;&gt; PostV1SequencesByIdResumeAsResult(PostV1SequencesByIdResumeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3505,6 +4934,33 @@ catch (ApiException<DeleteV1PartnersByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Partners.DeleteV1PartnersByIdAsResult(new DeleteV1PartnersByIdRequest
+{
+    Id = "part_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Deleted
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3523,6 +4979,8 @@ catch (ApiException<DeleteV1PartnersByIdError> ex)
 **OnSuccess**: <code>[Deleted](src/AffiliaterailCom/Models/Deleted.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[DeleteV1PartnersByIdError](src/AffiliaterailCom/Errors/DeleteV1PartnersByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Deleted, DeleteV1PartnersByIdError&gt;&gt; DeleteV1PartnersByIdAsResult(DeleteV1PartnersByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3575,6 +5033,34 @@ catch (ApiException<GetV1PartnersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Partners.GetV1PartnersAsResult(new GetV1PartnersRequest
+{
+    ProgramId = "prg_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PartnerList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3593,6 +5079,8 @@ catch (ApiException<GetV1PartnersError> ex)
 **OnSuccess**: <code>[PartnerList](src/AffiliaterailCom/Models/PartnerList.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1PartnersError](src/AffiliaterailCom/Errors/GetV1PartnersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PartnerList, GetV1PartnersError&gt;&gt; GetV1PartnersAsResult(GetV1PartnersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3644,6 +5132,33 @@ catch (ApiException<GetV1PartnersByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Partners.GetV1PartnersByIdAsResult(new GetV1PartnersByIdRequest
+{
+    Id = "part_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Partner
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3662,6 +5177,8 @@ catch (ApiException<GetV1PartnersByIdError> ex)
 **OnSuccess**: <code>[Partner](src/AffiliaterailCom/Models/Partner.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1PartnersByIdError](src/AffiliaterailCom/Errors/GetV1PartnersByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Partner, GetV1PartnersByIdError&gt;&gt; GetV1PartnersByIdAsResult(GetV1PartnersByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3715,6 +5232,33 @@ catch (ApiException<PostV1PartnersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Partners.PostV1PartnersAsResult(new PostV1PartnersRequest
+{
+    Body = new PartnerCreate { ProgramId = "some example string", Email = "user@example.com" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Partner
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3733,6 +5277,8 @@ catch (ApiException<PostV1PartnersError> ex)
 **OnSuccess**: <code>[Partner](src/AffiliaterailCom/Models/Partner.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1PartnersError](src/AffiliaterailCom/Errors/PostV1PartnersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Partner, PostV1PartnersError&gt;&gt; PostV1PartnersAsResult(PostV1PartnersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3785,6 +5331,34 @@ catch (ApiException<PostV1PartnersByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Partners.PostV1PartnersByIdAsResult(new PostV1PartnersByIdRequest
+{
+    Id = "part_7uSyy9FqVLCFWrdPeZaK",
+    Body = new PartnerUpdate(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Partner
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3803,6 +5377,8 @@ catch (ApiException<PostV1PartnersByIdError> ex)
 **OnSuccess**: <code>[Partner](src/AffiliaterailCom/Models/Partner.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1PartnersByIdError](src/AffiliaterailCom/Errors/PostV1PartnersByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Partner, PostV1PartnersByIdError&gt;&gt; PostV1PartnersByIdAsResult(PostV1PartnersByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3856,6 +5432,33 @@ catch (ApiException<PostV1PartnersByIdSsoError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Partners.PostV1PartnersByIdSsoAsResult(new PostV1PartnersByIdSsoRequest
+{
+    Id = "part_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MagicLink
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3874,6 +5477,8 @@ catch (ApiException<PostV1PartnersByIdSsoError> ex)
 **OnSuccess**: <code>[MagicLink](src/AffiliaterailCom/Models/MagicLink.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1PartnersByIdSsoError](src/AffiliaterailCom/Errors/PostV1PartnersByIdSsoError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MagicLink, PostV1PartnersByIdSsoError&gt;&gt; PostV1PartnersByIdSsoAsResult(PostV1PartnersByIdSsoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3930,6 +5535,34 @@ catch (ApiException<GetV1PayoutBatchesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PayoutBatches.GetV1PayoutBatchesAsResult(new GetV1PayoutBatchesRequest
+{
+    ProgramId = "prg_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PayoutBatchList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3948,6 +5581,8 @@ catch (ApiException<GetV1PayoutBatchesError> ex)
 **OnSuccess**: <code>[PayoutBatchList](src/AffiliaterailCom/Models/PayoutBatchList.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1PayoutBatchesError](src/AffiliaterailCom/Errors/GetV1PayoutBatchesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PayoutBatchList, GetV1PayoutBatchesError&gt;&gt; GetV1PayoutBatchesAsResult(GetV1PayoutBatchesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4001,6 +5636,33 @@ catch (ApiException<GetV1PayoutBatchesByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PayoutBatches.GetV1PayoutBatchesByIdAsResult(new GetV1PayoutBatchesByIdRequest
+{
+    Id = "batch_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PayoutBatch
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4019,6 +5681,8 @@ catch (ApiException<GetV1PayoutBatchesByIdError> ex)
 **OnSuccess**: <code>[PayoutBatch](src/AffiliaterailCom/Models/PayoutBatch.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1PayoutBatchesByIdError](src/AffiliaterailCom/Errors/GetV1PayoutBatchesByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PayoutBatch, GetV1PayoutBatchesByIdError&gt;&gt; GetV1PayoutBatchesByIdAsResult(GetV1PayoutBatchesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4076,6 +5740,37 @@ catch (ApiException<PostV1PayoutBatchesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PayoutBatches.PostV1PayoutBatchesAsResult(new PostV1PayoutBatchesRequest
+{
+    Body = new PayoutBatchCreate
+    {
+        ProgramId = "some example string",
+        PeriodEnd = DateTimeOffset.Parse("2024-01-15T09:30:00Z"),
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PayoutBatchRun
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4094,6 +5789,8 @@ catch (ApiException<PostV1PayoutBatchesError> ex)
 **OnSuccess**: <code>[PayoutBatchRun](src/AffiliaterailCom/Models/PayoutBatchRun.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1PayoutBatchesError](src/AffiliaterailCom/Errors/PostV1PayoutBatchesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PayoutBatchRun, PostV1PayoutBatchesError&gt;&gt; PostV1PayoutBatchesAsResult(PostV1PayoutBatchesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4152,6 +5849,34 @@ catch (ApiException<GetV1PayoutsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Payouts.GetV1PayoutsAsResult(new GetV1PayoutsRequest
+{
+    ProgramId = "prg_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PayoutList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4170,6 +5895,8 @@ catch (ApiException<GetV1PayoutsError> ex)
 **OnSuccess**: <code>[PayoutList](src/AffiliaterailCom/Models/PayoutList.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1PayoutsError](src/AffiliaterailCom/Errors/GetV1PayoutsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PayoutList, GetV1PayoutsError&gt;&gt; GetV1PayoutsAsResult(GetV1PayoutsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4221,6 +5948,33 @@ catch (ApiException<GetV1PayoutsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Payouts.GetV1PayoutsByIdAsResult(new GetV1PayoutsByIdRequest
+{
+    Id = "pyt_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Payout
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4239,6 +5993,8 @@ catch (ApiException<GetV1PayoutsByIdError> ex)
 **OnSuccess**: <code>[Payout](src/AffiliaterailCom/Models/Payout.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1PayoutsByIdError](src/AffiliaterailCom/Errors/GetV1PayoutsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Payout, GetV1PayoutsByIdError&gt;&gt; GetV1PayoutsByIdAsResult(GetV1PayoutsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4292,6 +6048,33 @@ catch (ApiException<PostV1PayoutsByIdMarkPaidError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Payouts.PostV1PayoutsByIdMarkPaidAsResult(new PostV1PayoutsByIdMarkPaidRequest
+{
+    Id = "pyt_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Payout
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4310,6 +6093,8 @@ catch (ApiException<PostV1PayoutsByIdMarkPaidError> ex)
 **OnSuccess**: <code>[Payout](src/AffiliaterailCom/Models/Payout.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1PayoutsByIdMarkPaidError](src/AffiliaterailCom/Errors/PostV1PayoutsByIdMarkPaidError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Payout, PostV1PayoutsByIdMarkPaidError&gt;&gt; PostV1PayoutsByIdMarkPaidAsResult(PostV1PayoutsByIdMarkPaidRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4364,6 +6149,30 @@ catch (ApiException<GetV1ProgramsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Programs.GetV1ProgramsAsResult(new GetV1ProgramsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ProgramList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4382,6 +6191,8 @@ catch (ApiException<GetV1ProgramsError> ex)
 **OnSuccess**: <code>[ProgramList](src/AffiliaterailCom/Models/ProgramList.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1ProgramsError](src/AffiliaterailCom/Errors/GetV1ProgramsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ProgramList, GetV1ProgramsError&gt;&gt; GetV1ProgramsAsResult(GetV1ProgramsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4433,6 +6244,33 @@ catch (ApiException<GetV1ProgramsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Programs.GetV1ProgramsByIdAsResult(new GetV1ProgramsByIdRequest
+{
+    Id = "prg_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Program
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4451,6 +6289,8 @@ catch (ApiException<GetV1ProgramsByIdError> ex)
 **OnSuccess**: <code>[Program](src/AffiliaterailCom/Models/Program.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1ProgramsByIdError](src/AffiliaterailCom/Errors/GetV1ProgramsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Program, GetV1ProgramsByIdError&gt;&gt; GetV1ProgramsByIdAsResult(GetV1ProgramsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4505,6 +6345,34 @@ catch (ApiException<PostV1ProgramsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Programs.PostV1ProgramsByIdAsResult(new PostV1ProgramsByIdRequest
+{
+    Id = "prg_7uSyy9FqVLCFWrdPeZaK",
+    Body = new ProgramUpdate(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Program
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4523,6 +6391,8 @@ catch (ApiException<PostV1ProgramsByIdError> ex)
 **OnSuccess**: <code>[Program](src/AffiliaterailCom/Models/Program.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1ProgramsByIdError](src/AffiliaterailCom/Errors/PostV1ProgramsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Program, PostV1ProgramsByIdError&gt;&gt; PostV1ProgramsByIdAsResult(PostV1ProgramsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4578,6 +6448,31 @@ catch (ApiException<DeleteV1FinderWebhookEndpointsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesWebhooks.DeleteV1FinderWebhookEndpointsByIdAsResult(
+    new DeleteV1FinderWebhookEndpointsByIdRequest { Id = "fwe_7uSyy9FqVLCFWrdPeZaK" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderWebhookDeleted
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4596,6 +6491,8 @@ catch (ApiException<DeleteV1FinderWebhookEndpointsByIdError> ex)
 **OnSuccess**: <code>[FinderWebhookDeleted](src/AffiliaterailCom/Models/FinderWebhookDeleted.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[DeleteV1FinderWebhookEndpointsByIdError](src/AffiliaterailCom/Errors/DeleteV1FinderWebhookEndpointsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderWebhookDeleted, DeleteV1FinderWebhookEndpointsByIdError&gt;&gt; DeleteV1FinderWebhookEndpointsByIdAsResult(DeleteV1FinderWebhookEndpointsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4647,6 +6544,31 @@ catch (ApiException<GetV1FinderWebhookEndpointsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesWebhooks.GetV1FinderWebhookEndpointsAsResult(
+    new GetV1FinderWebhookEndpointsRequest { Limit = "25" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderWebhookEndpointPage
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4665,6 +6587,8 @@ catch (ApiException<GetV1FinderWebhookEndpointsError> ex)
 **OnSuccess**: <code>[FinderWebhookEndpointPage](src/AffiliaterailCom/Models/FinderWebhookEndpointPage.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderWebhookEndpointsError](src/AffiliaterailCom/Errors/GetV1FinderWebhookEndpointsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderWebhookEndpointPage, GetV1FinderWebhookEndpointsError&gt;&gt; GetV1FinderWebhookEndpointsAsResult(GetV1FinderWebhookEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4714,6 +6638,31 @@ catch (ApiException<GetV1FinderWebhookEndpointsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesWebhooks.GetV1FinderWebhookEndpointsByIdAsResult(
+    new GetV1FinderWebhookEndpointsByIdRequest { Id = "fwe_7uSyy9FqVLCFWrdPeZaK" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderWebhookEndpoint
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4732,6 +6681,8 @@ catch (ApiException<GetV1FinderWebhookEndpointsByIdError> ex)
 **OnSuccess**: <code>[FinderWebhookEndpoint](src/AffiliaterailCom/Models/FinderWebhookEndpoint.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderWebhookEndpointsByIdError](src/AffiliaterailCom/Errors/GetV1FinderWebhookEndpointsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderWebhookEndpoint, GetV1FinderWebhookEndpointsByIdError&gt;&gt; GetV1FinderWebhookEndpointsByIdAsResult(GetV1FinderWebhookEndpointsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4783,6 +6734,31 @@ catch (ApiException<GetV1FinderWebhookEndpointsByIdDeliveriesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesWebhooks.GetV1FinderWebhookEndpointsByIdDeliveriesAsResult(
+    new GetV1FinderWebhookEndpointsByIdDeliveriesRequest { Id = "fwe_7uSyy9FqVLCFWrdPeZaK", Limit = "25" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderWebhookDeliveryPage
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4801,6 +6777,8 @@ catch (ApiException<GetV1FinderWebhookEndpointsByIdDeliveriesError> ex)
 **OnSuccess**: <code>[FinderWebhookDeliveryPage](src/AffiliaterailCom/Models/FinderWebhookDeliveryPage.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderWebhookEndpointsByIdDeliveriesError](src/AffiliaterailCom/Errors/GetV1FinderWebhookEndpointsByIdDeliveriesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderWebhookDeliveryPage, GetV1FinderWebhookEndpointsByIdDeliveriesError&gt;&gt; GetV1FinderWebhookEndpointsByIdDeliveriesAsResult(GetV1FinderWebhookEndpointsByIdDeliveriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4852,6 +6830,31 @@ catch (ApiException<PostV1FinderWebhookDeliveriesByIdReplayError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesWebhooks.PostV1FinderWebhookDeliveriesByIdReplayAsResult(
+    new PostV1FinderWebhookDeliveriesByIdReplayRequest { Id = "fwd_7uSyy9FqVLCFWrdPeZaK" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderWebhookReplay
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4870,6 +6873,8 @@ catch (ApiException<PostV1FinderWebhookDeliveriesByIdReplayError> ex)
 **OnSuccess**: <code>[FinderWebhookReplay](src/AffiliaterailCom/Models/FinderWebhookReplay.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1FinderWebhookDeliveriesByIdReplayError](src/AffiliaterailCom/Errors/PostV1FinderWebhookDeliveriesByIdReplayError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderWebhookReplay, PostV1FinderWebhookDeliveriesByIdReplayError&gt;&gt; PostV1FinderWebhookDeliveriesByIdReplayAsResult(PostV1FinderWebhookDeliveriesByIdReplayRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4924,6 +6929,31 @@ catch (ApiException<PostV1FinderWebhookEndpointsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesWebhooks.PostV1FinderWebhookEndpointsAsResult(
+    new PostV1FinderWebhookEndpointsRequest { Body = new FinderWebhookEndpointCreate { Url = "some example string" } });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderWebhookEndpointWithSecret
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4942,6 +6972,8 @@ catch (ApiException<PostV1FinderWebhookEndpointsError> ex)
 **OnSuccess**: <code>[FinderWebhookEndpointWithSecret](src/AffiliaterailCom/Models/FinderWebhookEndpointWithSecret.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1FinderWebhookEndpointsError](src/AffiliaterailCom/Errors/PostV1FinderWebhookEndpointsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderWebhookEndpointWithSecret, PostV1FinderWebhookEndpointsError&gt;&gt; PostV1FinderWebhookEndpointsAsResult(PostV1FinderWebhookEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4997,6 +7029,35 @@ catch (ApiException<PostV1FinderWebhookEndpointsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesWebhooks.PostV1FinderWebhookEndpointsByIdAsResult(
+    new PostV1FinderWebhookEndpointsByIdRequest
+    {
+        Id = "fwe_7uSyy9FqVLCFWrdPeZaK",
+        Body = new FinderWebhookEndpointUpdate { Enabled = true },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderWebhookEndpoint
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5015,6 +7076,8 @@ catch (ApiException<PostV1FinderWebhookEndpointsByIdError> ex)
 **OnSuccess**: <code>[FinderWebhookEndpoint](src/AffiliaterailCom/Models/FinderWebhookEndpoint.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1FinderWebhookEndpointsByIdError](src/AffiliaterailCom/Errors/PostV1FinderWebhookEndpointsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderWebhookEndpoint, PostV1FinderWebhookEndpointsByIdError&gt;&gt; PostV1FinderWebhookEndpointsByIdAsResult(PostV1FinderWebhookEndpointsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5066,6 +7129,31 @@ catch (ApiException<PostV1FinderWebhookEndpointsByIdRotateSecretError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesWebhooks.PostV1FinderWebhookEndpointsByIdRotateSecretAsResult(
+    new PostV1FinderWebhookEndpointsByIdRotateSecretRequest { Id = "fwe_7uSyy9FqVLCFWrdPeZaK" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderWebhookEndpointWithSecret
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5084,6 +7172,8 @@ catch (ApiException<PostV1FinderWebhookEndpointsByIdRotateSecretError> ex)
 **OnSuccess**: <code>[FinderWebhookEndpointWithSecret](src/AffiliaterailCom/Models/FinderWebhookEndpointWithSecret.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1FinderWebhookEndpointsByIdRotateSecretError](src/AffiliaterailCom/Errors/PostV1FinderWebhookEndpointsByIdRotateSecretError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderWebhookEndpointWithSecret, PostV1FinderWebhookEndpointsByIdRotateSecretError&gt;&gt; PostV1FinderWebhookEndpointsByIdRotateSecretAsResult(PostV1FinderWebhookEndpointsByIdRotateSecretRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5135,6 +7225,31 @@ catch (ApiException<PostV1FinderWebhookEndpointsByIdTestError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesWebhooks.PostV1FinderWebhookEndpointsByIdTestAsResult(
+    new PostV1FinderWebhookEndpointsByIdTestRequest { Id = "fwe_7uSyy9FqVLCFWrdPeZaK" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderWebhookTestResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5153,6 +7268,8 @@ catch (ApiException<PostV1FinderWebhookEndpointsByIdTestError> ex)
 **OnSuccess**: <code>[FinderWebhookTestResult](src/AffiliaterailCom/Models/FinderWebhookTestResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1FinderWebhookEndpointsByIdTestError](src/AffiliaterailCom/Errors/PostV1FinderWebhookEndpointsByIdTestError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderWebhookTestResult, PostV1FinderWebhookEndpointsByIdTestError&gt;&gt; PostV1FinderWebhookEndpointsByIdTestAsResult(PostV1FinderWebhookEndpointsByIdTestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5212,6 +7329,35 @@ catch (ApiException<GetV1FinderActivityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderActivityAsResult(new GetV1FinderActivityRequest
+{
+    BrandId = "fbr_7uSyy9FqVLCFWrdPeZaK",
+    ProspectId = "fdi_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderActivityPage
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5230,6 +7376,8 @@ catch (ApiException<GetV1FinderActivityError> ex)
 **OnSuccess**: <code>[FinderActivityPage](src/AffiliaterailCom/Models/FinderActivityPage.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderActivityError](src/AffiliaterailCom/Errors/GetV1FinderActivityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderActivityPage, GetV1FinderActivityError&gt;&gt; GetV1FinderActivityAsResult(GetV1FinderActivityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5280,6 +7428,30 @@ catch (ApiException<GetV1FinderBrandsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderBrandsAsResult(new GetV1FinderBrandsRequest { Limit = "25" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderBrandPage
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5298,6 +7470,8 @@ catch (ApiException<GetV1FinderBrandsError> ex)
 **OnSuccess**: <code>[FinderBrandPage](src/AffiliaterailCom/Models/FinderBrandPage.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderBrandsError](src/AffiliaterailCom/Errors/GetV1FinderBrandsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderBrandPage, GetV1FinderBrandsError&gt;&gt; GetV1FinderBrandsAsResult(GetV1FinderBrandsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5351,6 +7525,33 @@ catch (ApiException<GetV1FinderBrandsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderBrandsByIdAsResult(new GetV1FinderBrandsByIdRequest
+{
+    Id = "fbr_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderBrandDetail
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5369,6 +7570,8 @@ catch (ApiException<GetV1FinderBrandsByIdError> ex)
 **OnSuccess**: <code>[FinderBrandDetail](src/AffiliaterailCom/Models/FinderBrandDetail.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderBrandsByIdError](src/AffiliaterailCom/Errors/GetV1FinderBrandsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderBrandDetail, GetV1FinderBrandsByIdError&gt;&gt; GetV1FinderBrandsByIdAsResult(GetV1FinderBrandsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5423,6 +7626,34 @@ catch (ApiException<GetV1FinderCampaignsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderCampaignsAsResult(new GetV1FinderCampaignsRequest
+{
+    BrandId = "fbr_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderCampaignPage
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5441,6 +7672,8 @@ catch (ApiException<GetV1FinderCampaignsError> ex)
 **OnSuccess**: <code>[FinderCampaignPage](src/AffiliaterailCom/Models/FinderCampaignPage.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderCampaignsError](src/AffiliaterailCom/Errors/GetV1FinderCampaignsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderCampaignPage, GetV1FinderCampaignsError&gt;&gt; GetV1FinderCampaignsAsResult(GetV1FinderCampaignsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5494,6 +7727,33 @@ catch (ApiException<GetV1FinderCampaignsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderCampaignsByIdAsResult(new GetV1FinderCampaignsByIdRequest
+{
+    Id = "fca_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderCampaignDetail
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5512,6 +7772,8 @@ catch (ApiException<GetV1FinderCampaignsByIdError> ex)
 **OnSuccess**: <code>[FinderCampaignDetail](src/AffiliaterailCom/Models/FinderCampaignDetail.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderCampaignsByIdError](src/AffiliaterailCom/Errors/GetV1FinderCampaignsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderCampaignDetail, GetV1FinderCampaignsByIdError&gt;&gt; GetV1FinderCampaignsByIdAsResult(GetV1FinderCampaignsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5562,6 +7824,30 @@ catch (ApiException<GetV1FinderCreditsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderCreditsAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderCredits
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -5570,6 +7856,8 @@ catch (ApiException<GetV1FinderCreditsError> ex)
 **OnSuccess**: <code>[FinderCredits](src/AffiliaterailCom/Models/FinderCredits.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderCreditsError](src/AffiliaterailCom/Errors/GetV1FinderCreditsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderCredits, GetV1FinderCreditsError&gt;&gt; GetV1FinderCreditsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5623,6 +7911,33 @@ catch (ApiException<GetV1FinderCreditsLedgerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderCreditsLedgerAsResult(new GetV1FinderCreditsLedgerRequest
+{
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderCreditEntryPage
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5641,6 +7956,8 @@ catch (ApiException<GetV1FinderCreditsLedgerError> ex)
 **OnSuccess**: <code>[FinderCreditEntryPage](src/AffiliaterailCom/Models/FinderCreditEntryPage.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderCreditsLedgerError](src/AffiliaterailCom/Errors/GetV1FinderCreditsLedgerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderCreditEntryPage, GetV1FinderCreditsLedgerError&gt;&gt; GetV1FinderCreditsLedgerAsResult(GetV1FinderCreditsLedgerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5695,6 +8012,34 @@ catch (ApiException<GetV1FinderDealsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderDealsAsResult(new GetV1FinderDealsRequest
+{
+    BrandId = "fbr_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderDealPage
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5713,6 +8058,8 @@ catch (ApiException<GetV1FinderDealsError> ex)
 **OnSuccess**: <code>[FinderDealPage](src/AffiliaterailCom/Models/FinderDealPage.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderDealsError](src/AffiliaterailCom/Errors/GetV1FinderDealsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderDealPage, GetV1FinderDealsError&gt;&gt; GetV1FinderDealsAsResult(GetV1FinderDealsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5766,6 +8113,33 @@ catch (ApiException<GetV1FinderDealsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderDealsByIdAsResult(new GetV1FinderDealsByIdRequest
+{
+    Id = "fdl_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderDealDetail
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5784,6 +8158,8 @@ catch (ApiException<GetV1FinderDealsByIdError> ex)
 **OnSuccess**: <code>[FinderDealDetail](src/AffiliaterailCom/Models/FinderDealDetail.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderDealsByIdError](src/AffiliaterailCom/Errors/GetV1FinderDealsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderDealDetail, GetV1FinderDealsByIdError&gt;&gt; GetV1FinderDealsByIdAsResult(GetV1FinderDealsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5838,6 +8214,34 @@ catch (ApiException<GetV1FinderExclusionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderExclusionsAsResult(new GetV1FinderExclusionsRequest
+{
+    BrandId = "fbr_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderExclusionPage
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5856,6 +8260,8 @@ catch (ApiException<GetV1FinderExclusionsError> ex)
 **OnSuccess**: <code>[FinderExclusionPage](src/AffiliaterailCom/Models/FinderExclusionPage.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderExclusionsError](src/AffiliaterailCom/Errors/GetV1FinderExclusionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderExclusionPage, GetV1FinderExclusionsError&gt;&gt; GetV1FinderExclusionsAsResult(GetV1FinderExclusionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5910,6 +8316,34 @@ catch (ApiException<GetV1FinderLanesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderLanesAsResult(new GetV1FinderLanesRequest
+{
+    BrandId = "fbr_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderLanePage
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5928,6 +8362,8 @@ catch (ApiException<GetV1FinderLanesError> ex)
 **OnSuccess**: <code>[FinderLanePage](src/AffiliaterailCom/Models/FinderLanePage.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderLanesError](src/AffiliaterailCom/Errors/GetV1FinderLanesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderLanePage, GetV1FinderLanesError&gt;&gt; GetV1FinderLanesAsResult(GetV1FinderLanesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5982,6 +8418,34 @@ catch (ApiException<GetV1FinderListsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderListsAsResult(new GetV1FinderListsRequest
+{
+    BrandId = "fbr_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderListPage
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6000,6 +8464,8 @@ catch (ApiException<GetV1FinderListsError> ex)
 **OnSuccess**: <code>[FinderListPage](src/AffiliaterailCom/Models/FinderListPage.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderListsError](src/AffiliaterailCom/Errors/GetV1FinderListsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderListPage, GetV1FinderListsError&gt;&gt; GetV1FinderListsAsResult(GetV1FinderListsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6053,6 +8519,33 @@ catch (ApiException<GetV1FinderNotificationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderNotificationsAsResult(new GetV1FinderNotificationsRequest
+{
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderNotificationPage
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6071,6 +8564,8 @@ catch (ApiException<GetV1FinderNotificationsError> ex)
 **OnSuccess**: <code>[FinderNotificationPage](src/AffiliaterailCom/Models/FinderNotificationPage.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderNotificationsError](src/AffiliaterailCom/Errors/GetV1FinderNotificationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderNotificationPage, GetV1FinderNotificationsError&gt;&gt; GetV1FinderNotificationsAsResult(GetV1FinderNotificationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6125,6 +8620,34 @@ catch (ApiException<GetV1FinderPipelineError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderPipelineAsResult(new GetV1FinderPipelineRequest
+{
+    BrandId = "fbr_7uSyy9FqVLCFWrdPeZaK",
+    ListId = "fls_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderPipeline
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6143,6 +8666,8 @@ catch (ApiException<GetV1FinderPipelineError> ex)
 **OnSuccess**: <code>[FinderPipeline](src/AffiliaterailCom/Models/FinderPipeline.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderPipelineError](src/AffiliaterailCom/Errors/GetV1FinderPipelineError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderPipeline, GetV1FinderPipelineError&gt;&gt; GetV1FinderPipelineAsResult(GetV1FinderPipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6198,6 +8723,35 @@ catch (ApiException<GetV1FinderProspectsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderProspectsAsResult(new GetV1FinderProspectsRequest
+{
+    BrandId = "fbr_7uSyy9FqVLCFWrdPeZaK",
+    ListId = "fls_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderProspectPage
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6216,6 +8770,8 @@ catch (ApiException<GetV1FinderProspectsError> ex)
 **OnSuccess**: <code>[FinderProspectPage](src/AffiliaterailCom/Models/FinderProspectPage.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderProspectsError](src/AffiliaterailCom/Errors/GetV1FinderProspectsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderProspectPage, GetV1FinderProspectsError&gt;&gt; GetV1FinderProspectsAsResult(GetV1FinderProspectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6269,6 +8825,33 @@ catch (ApiException<GetV1FinderProspectsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderProspectsByIdAsResult(new GetV1FinderProspectsByIdRequest
+{
+    Id = "fdi_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderProspectDetail
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6287,6 +8870,8 @@ catch (ApiException<GetV1FinderProspectsByIdError> ex)
 **OnSuccess**: <code>[FinderProspectDetail](src/AffiliaterailCom/Models/FinderProspectDetail.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderProspectsByIdError](src/AffiliaterailCom/Errors/GetV1FinderProspectsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderProspectDetail, GetV1FinderProspectsByIdError&gt;&gt; GetV1FinderProspectsByIdAsResult(GetV1FinderProspectsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6338,6 +8923,31 @@ catch (ApiException<GetV1FinderProspectsByIdActivityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderProspectsByIdActivityAsResult(
+    new GetV1FinderProspectsByIdActivityRequest { Id = "fdi_7uSyy9FqVLCFWrdPeZaK", Limit = "25" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderActivityPage
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6356,6 +8966,8 @@ catch (ApiException<GetV1FinderProspectsByIdActivityError> ex)
 **OnSuccess**: <code>[FinderActivityPage](src/AffiliaterailCom/Models/FinderActivityPage.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderProspectsByIdActivityError](src/AffiliaterailCom/Errors/GetV1FinderProspectsByIdActivityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderActivityPage, GetV1FinderProspectsByIdActivityError&gt;&gt; GetV1FinderProspectsByIdActivityAsResult(GetV1FinderProspectsByIdActivityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6407,6 +9019,31 @@ catch (ApiException<GetV1FinderProspectsByIdNotesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderProspectsByIdNotesAsResult(
+    new GetV1FinderProspectsByIdNotesRequest { Id = "fdi_7uSyy9FqVLCFWrdPeZaK", Limit = "25" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderNotePage
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6425,6 +9062,8 @@ catch (ApiException<GetV1FinderProspectsByIdNotesError> ex)
 **OnSuccess**: <code>[FinderNotePage](src/AffiliaterailCom/Models/FinderNotePage.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderProspectsByIdNotesError](src/AffiliaterailCom/Errors/GetV1FinderProspectsByIdNotesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderNotePage, GetV1FinderProspectsByIdNotesError&gt;&gt; GetV1FinderProspectsByIdNotesAsResult(GetV1FinderProspectsByIdNotesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6478,6 +9117,33 @@ catch (ApiException<GetV1FinderRequestsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderRequestsAsResult(new GetV1FinderRequestsRequest
+{
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderRequestPage
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6496,6 +9162,8 @@ catch (ApiException<GetV1FinderRequestsError> ex)
 **OnSuccess**: <code>[FinderRequestPage](src/AffiliaterailCom/Models/FinderRequestPage.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderRequestsError](src/AffiliaterailCom/Errors/GetV1FinderRequestsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderRequestPage, GetV1FinderRequestsError&gt;&gt; GetV1FinderRequestsAsResult(GetV1FinderRequestsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6551,6 +9219,35 @@ catch (ApiException<GetV1FinderSavedError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderSavedAsResult(new GetV1FinderSavedRequest
+{
+    BrandId = "fbr_7uSyy9FqVLCFWrdPeZaK",
+    ListId = "fls_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderSavedProspectPage
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6569,6 +9266,8 @@ catch (ApiException<GetV1FinderSavedError> ex)
 **OnSuccess**: <code>[FinderSavedProspectPage](src/AffiliaterailCom/Models/FinderSavedProspectPage.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderSavedError](src/AffiliaterailCom/Errors/GetV1FinderSavedError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderSavedProspectPage, GetV1FinderSavedError&gt;&gt; GetV1FinderSavedAsResult(GetV1FinderSavedRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6623,6 +9322,34 @@ catch (ApiException<GetV1FinderSearchesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderSearchesAsResult(new GetV1FinderSearchesRequest
+{
+    BrandId = "fbr_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderSearchPage
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6641,6 +9368,8 @@ catch (ApiException<GetV1FinderSearchesError> ex)
 **OnSuccess**: <code>[FinderSearchPage](src/AffiliaterailCom/Models/FinderSearchPage.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderSearchesError](src/AffiliaterailCom/Errors/GetV1FinderSearchesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderSearchPage, GetV1FinderSearchesError&gt;&gt; GetV1FinderSearchesAsResult(GetV1FinderSearchesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6694,6 +9423,33 @@ catch (ApiException<GetV1FinderSearchesByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderSearchesByIdAsResult(new GetV1FinderSearchesByIdRequest
+{
+    Id = "fsc_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderSearch
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6712,6 +9468,8 @@ catch (ApiException<GetV1FinderSearchesByIdError> ex)
 **OnSuccess**: <code>[FinderSearch](src/AffiliaterailCom/Models/FinderSearch.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderSearchesByIdError](src/AffiliaterailCom/Errors/GetV1FinderSearchesByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderSearch, GetV1FinderSearchesByIdError&gt;&gt; GetV1FinderSearchesByIdAsResult(GetV1FinderSearchesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6766,6 +9524,34 @@ catch (ApiException<GetV1FinderSegmentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderSegmentsAsResult(new GetV1FinderSegmentsRequest
+{
+    BrandId = "fbr_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderSegmentPage
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6784,6 +9570,8 @@ catch (ApiException<GetV1FinderSegmentsError> ex)
 **OnSuccess**: <code>[FinderSegmentPage](src/AffiliaterailCom/Models/FinderSegmentPage.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderSegmentsError](src/AffiliaterailCom/Errors/GetV1FinderSegmentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderSegmentPage, GetV1FinderSegmentsError&gt;&gt; GetV1FinderSegmentsAsResult(GetV1FinderSegmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6835,6 +9623,31 @@ catch (ApiException<GetV1FinderSegmentsByIdMembersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderSegmentsByIdMembersAsResult(
+    new GetV1FinderSegmentsByIdMembersRequest { Id = "fseg_7uSyy9FqVLCFWrdPeZaK", Limit = "25" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderProspectPage
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6853,6 +9666,8 @@ catch (ApiException<GetV1FinderSegmentsByIdMembersError> ex)
 **OnSuccess**: <code>[FinderProspectPage](src/AffiliaterailCom/Models/FinderProspectPage.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderSegmentsByIdMembersError](src/AffiliaterailCom/Errors/GetV1FinderSegmentsByIdMembersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderProspectPage, GetV1FinderSegmentsByIdMembersError&gt;&gt; GetV1FinderSegmentsByIdMembersAsResult(GetV1FinderSegmentsByIdMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6903,6 +9718,30 @@ catch (ApiException<GetV1FinderSettingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderSettingsAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderSettings
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -6911,6 +9750,8 @@ catch (ApiException<GetV1FinderSettingsError> ex)
 **OnSuccess**: <code>[FinderSettings](src/AffiliaterailCom/Models/FinderSettings.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderSettingsError](src/AffiliaterailCom/Errors/GetV1FinderSettingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderSettings, GetV1FinderSettingsError&gt;&gt; GetV1FinderSettingsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6961,6 +9802,30 @@ catch (ApiException<GetV1FinderTeamError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderTeamAsResult(new GetV1FinderTeamRequest { Limit = "25" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderTeamMemberPage
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6979,6 +9844,8 @@ catch (ApiException<GetV1FinderTeamError> ex)
 **OnSuccess**: <code>[FinderTeamMemberPage](src/AffiliaterailCom/Models/FinderTeamMemberPage.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderTeamError](src/AffiliaterailCom/Errors/GetV1FinderTeamError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderTeamMemberPage, GetV1FinderTeamError&gt;&gt; GetV1FinderTeamAsResult(GetV1FinderTeamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7034,6 +9901,35 @@ catch (ApiException<GetV1FinderThreadsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderThreadsAsResult(new GetV1FinderThreadsRequest
+{
+    InboxId = "fin_7uSyy9FqVLCFWrdPeZaK",
+    CampaignId = "fca_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderThreadPage
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7052,6 +9948,8 @@ catch (ApiException<GetV1FinderThreadsError> ex)
 **OnSuccess**: <code>[FinderThreadPage](src/AffiliaterailCom/Models/FinderThreadPage.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderThreadsError](src/AffiliaterailCom/Errors/GetV1FinderThreadsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderThreadPage, GetV1FinderThreadsError&gt;&gt; GetV1FinderThreadsAsResult(GetV1FinderThreadsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7105,6 +10003,33 @@ catch (ApiException<GetV1FinderThreadsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.GetV1FinderThreadsByIdAsResult(new GetV1FinderThreadsByIdRequest
+{
+    Id = "fth_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderThreadDetail
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7123,6 +10048,8 @@ catch (ApiException<GetV1FinderThreadsByIdError> ex)
 **OnSuccess**: <code>[FinderThreadDetail](src/AffiliaterailCom/Models/FinderThreadDetail.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1FinderThreadsByIdError](src/AffiliaterailCom/Errors/GetV1FinderThreadsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderThreadDetail, GetV1FinderThreadsByIdError&gt;&gt; GetV1FinderThreadsByIdAsResult(GetV1FinderThreadsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7182,6 +10109,33 @@ catch (ApiException<PostV1FinderAskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.PostV1FinderAskAsResult(new PostV1FinderAskRequest
+{
+    Body = new FinderAskCreate { Question = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderAsk
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7200,6 +10154,8 @@ catch (ApiException<PostV1FinderAskError> ex)
 **OnSuccess**: <code>[FinderAsk](src/AffiliaterailCom/Models/FinderAsk.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1FinderAskError](src/AffiliaterailCom/Errors/PostV1FinderAskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderAsk, PostV1FinderAskError&gt;&gt; PostV1FinderAskAsResult(PostV1FinderAskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7254,6 +10210,34 @@ catch (ApiException<PostV1FinderBrandsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.PostV1FinderBrandsByIdAsResult(new PostV1FinderBrandsByIdRequest
+{
+    Id = "fbr_7uSyy9FqVLCFWrdPeZaK",
+    Body = new FinderBrandUpdate(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderBrand
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7272,6 +10256,8 @@ catch (ApiException<PostV1FinderBrandsByIdError> ex)
 **OnSuccess**: <code>[FinderBrand](src/AffiliaterailCom/Models/FinderBrand.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1FinderBrandsByIdError](src/AffiliaterailCom/Errors/PostV1FinderBrandsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderBrand, PostV1FinderBrandsByIdError&gt;&gt; PostV1FinderBrandsByIdAsResult(PostV1FinderBrandsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7325,6 +10311,33 @@ catch (ApiException<PostV1FinderCampaignsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.PostV1FinderCampaignsAsResult(new PostV1FinderCampaignsRequest
+{
+    Body = new FinderCampaignCreate { Name = "some example string", InboxId = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderCampaignDetail
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7343,6 +10356,8 @@ catch (ApiException<PostV1FinderCampaignsError> ex)
 **OnSuccess**: <code>[FinderCampaignDetail](src/AffiliaterailCom/Models/FinderCampaignDetail.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1FinderCampaignsError](src/AffiliaterailCom/Errors/PostV1FinderCampaignsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderCampaignDetail, PostV1FinderCampaignsError&gt;&gt; PostV1FinderCampaignsAsResult(PostV1FinderCampaignsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7394,6 +10409,31 @@ catch (ApiException<PostV1FinderCampaignsByIdPauseError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.PostV1FinderCampaignsByIdPauseAsResult(
+    new PostV1FinderCampaignsByIdPauseRequest { Id = "fca_7uSyy9FqVLCFWrdPeZaK" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderCampaignDetail
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7412,6 +10452,8 @@ catch (ApiException<PostV1FinderCampaignsByIdPauseError> ex)
 **OnSuccess**: <code>[FinderCampaignDetail](src/AffiliaterailCom/Models/FinderCampaignDetail.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1FinderCampaignsByIdPauseError](src/AffiliaterailCom/Errors/PostV1FinderCampaignsByIdPauseError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderCampaignDetail, PostV1FinderCampaignsByIdPauseError&gt;&gt; PostV1FinderCampaignsByIdPauseAsResult(PostV1FinderCampaignsByIdPauseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7463,6 +10505,31 @@ catch (ApiException<PostV1FinderCampaignsByIdResumeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.PostV1FinderCampaignsByIdResumeAsResult(
+    new PostV1FinderCampaignsByIdResumeRequest { Id = "fca_7uSyy9FqVLCFWrdPeZaK" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderCampaignDetail
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7481,6 +10548,8 @@ catch (ApiException<PostV1FinderCampaignsByIdResumeError> ex)
 **OnSuccess**: <code>[FinderCampaignDetail](src/AffiliaterailCom/Models/FinderCampaignDetail.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1FinderCampaignsByIdResumeError](src/AffiliaterailCom/Errors/PostV1FinderCampaignsByIdResumeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderCampaignDetail, PostV1FinderCampaignsByIdResumeError&gt;&gt; PostV1FinderCampaignsByIdResumeAsResult(PostV1FinderCampaignsByIdResumeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7532,6 +10601,31 @@ catch (ApiException<PostV1FinderCampaignsByIdStopError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.PostV1FinderCampaignsByIdStopAsResult(
+    new PostV1FinderCampaignsByIdStopRequest { Id = "fca_7uSyy9FqVLCFWrdPeZaK" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderCampaignDetail
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7550,6 +10644,8 @@ catch (ApiException<PostV1FinderCampaignsByIdStopError> ex)
 **OnSuccess**: <code>[FinderCampaignDetail](src/AffiliaterailCom/Models/FinderCampaignDetail.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1FinderCampaignsByIdStopError](src/AffiliaterailCom/Errors/PostV1FinderCampaignsByIdStopError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderCampaignDetail, PostV1FinderCampaignsByIdStopError&gt;&gt; PostV1FinderCampaignsByIdStopAsResult(PostV1FinderCampaignsByIdStopRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7603,6 +10699,33 @@ catch (ApiException<PostV1FinderDealsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.PostV1FinderDealsAsResult(new PostV1FinderDealsRequest
+{
+    Body = new FinderDealCreate { ProspectId = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderDealDetail
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7621,6 +10744,8 @@ catch (ApiException<PostV1FinderDealsError> ex)
 **OnSuccess**: <code>[FinderDealDetail](src/AffiliaterailCom/Models/FinderDealDetail.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1FinderDealsError](src/AffiliaterailCom/Errors/PostV1FinderDealsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderDealDetail, PostV1FinderDealsError&gt;&gt; PostV1FinderDealsAsResult(PostV1FinderDealsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7675,6 +10800,34 @@ catch (ApiException<PostV1FinderDealsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.PostV1FinderDealsByIdAsResult(new PostV1FinderDealsByIdRequest
+{
+    Id = "fdl_7uSyy9FqVLCFWrdPeZaK",
+    Body = new FinderDealUpdate(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderDealDetail
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7693,6 +10846,8 @@ catch (ApiException<PostV1FinderDealsByIdError> ex)
 **OnSuccess**: <code>[FinderDealDetail](src/AffiliaterailCom/Models/FinderDealDetail.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1FinderDealsByIdError](src/AffiliaterailCom/Errors/PostV1FinderDealsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderDealDetail, PostV1FinderDealsByIdError&gt;&gt; PostV1FinderDealsByIdAsResult(PostV1FinderDealsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7751,6 +10906,38 @@ catch (ApiException<PostV1FinderExclusionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.PostV1FinderExclusionsAsResult(new PostV1FinderExclusionsRequest
+{
+    Body = new FinderExclusionCreate
+    {
+        Entries = [
+            new Entry { Kind = KindAffiliaterailComRecruitAffiliatesAiApi.Email, Value = "some example string" },
+        ],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderExclusionResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7769,6 +10956,8 @@ catch (ApiException<PostV1FinderExclusionsError> ex)
 **OnSuccess**: <code>[FinderExclusionResult](src/AffiliaterailCom/Models/FinderExclusionResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1FinderExclusionsError](src/AffiliaterailCom/Errors/PostV1FinderExclusionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderExclusionResult, PostV1FinderExclusionsError&gt;&gt; PostV1FinderExclusionsAsResult(PostV1FinderExclusionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7822,6 +11011,33 @@ catch (ApiException<PostV1FinderListsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.PostV1FinderListsAsResult(new PostV1FinderListsRequest
+{
+    Body = new FinderListCreate { Name = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7840,6 +11056,8 @@ catch (ApiException<PostV1FinderListsError> ex)
 **OnSuccess**: <code>[FinderList](src/AffiliaterailCom/Models/FinderList.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1FinderListsError](src/AffiliaterailCom/Errors/PostV1FinderListsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderList, PostV1FinderListsError&gt;&gt; PostV1FinderListsAsResult(PostV1FinderListsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7894,6 +11112,35 @@ catch (ApiException<PostV1FinderListsByIdMembersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.PostV1FinderListsByIdMembersAsResult(
+    new PostV1FinderListsByIdMembersRequest
+    {
+        Id = "fls_7uSyy9FqVLCFWrdPeZaK",
+        Body = new FinderListMembers { Ids = ["some example string"] },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderListMembersResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7912,6 +11159,8 @@ catch (ApiException<PostV1FinderListsByIdMembersError> ex)
 **OnSuccess**: <code>[FinderListMembersResult](src/AffiliaterailCom/Models/FinderListMembersResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1FinderListsByIdMembersError](src/AffiliaterailCom/Errors/PostV1FinderListsByIdMembersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderListMembersResult, PostV1FinderListsByIdMembersError&gt;&gt; PostV1FinderListsByIdMembersAsResult(PostV1FinderListsByIdMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7967,6 +11216,35 @@ catch (ApiException<PostV1FinderPipelineByDiscoveryIdLaneError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.PostV1FinderPipelineByDiscoveryIdLaneAsResult(
+    new PostV1FinderPipelineByDiscoveryIdLaneRequest
+    {
+        DiscoveryId = "fdi_7uSyy9FqVLCFWrdPeZaK",
+        Body = new FinderLanePlacement { LaneId = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderLaneResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7985,6 +11263,8 @@ catch (ApiException<PostV1FinderPipelineByDiscoveryIdLaneError> ex)
 **OnSuccess**: <code>[FinderLaneResult](src/AffiliaterailCom/Models/FinderLaneResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1FinderPipelineByDiscoveryIdLaneError](src/AffiliaterailCom/Errors/PostV1FinderPipelineByDiscoveryIdLaneError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderLaneResult, PostV1FinderPipelineByDiscoveryIdLaneError&gt;&gt; PostV1FinderPipelineByDiscoveryIdLaneAsResult(PostV1FinderPipelineByDiscoveryIdLaneRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8040,6 +11320,35 @@ catch (ApiException<PostV1FinderPipelineByDiscoveryIdStageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.PostV1FinderPipelineByDiscoveryIdStageAsResult(
+    new PostV1FinderPipelineByDiscoveryIdStageRequest
+    {
+        DiscoveryId = "fdi_7uSyy9FqVLCFWrdPeZaK",
+        Body = new FinderStageChange { Stage = StageFinderStageChange.Saved },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderStageResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8058,6 +11367,8 @@ catch (ApiException<PostV1FinderPipelineByDiscoveryIdStageError> ex)
 **OnSuccess**: <code>[FinderStageResult](src/AffiliaterailCom/Models/FinderStageResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1FinderPipelineByDiscoveryIdStageError](src/AffiliaterailCom/Errors/PostV1FinderPipelineByDiscoveryIdStageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderStageResult, PostV1FinderPipelineByDiscoveryIdStageError&gt;&gt; PostV1FinderPipelineByDiscoveryIdStageAsResult(PostV1FinderPipelineByDiscoveryIdStageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8112,6 +11423,34 @@ catch (ApiException<PostV1FinderProspectsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.PostV1FinderProspectsByIdAsResult(new PostV1FinderProspectsByIdRequest
+{
+    Id = "fdi_7uSyy9FqVLCFWrdPeZaK",
+    Body = new FinderProspectUpdate(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderProspectDetail
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8130,6 +11469,8 @@ catch (ApiException<PostV1FinderProspectsByIdError> ex)
 **OnSuccess**: <code>[FinderProspectDetail](src/AffiliaterailCom/Models/FinderProspectDetail.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1FinderProspectsByIdError](src/AffiliaterailCom/Errors/PostV1FinderProspectsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderProspectDetail, PostV1FinderProspectsByIdError&gt;&gt; PostV1FinderProspectsByIdAsResult(PostV1FinderProspectsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8187,6 +11528,35 @@ catch (ApiException<PostV1FinderProspectsByIdNotesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.PostV1FinderProspectsByIdNotesAsResult(
+    new PostV1FinderProspectsByIdNotesRequest
+    {
+        Id = "fdi_7uSyy9FqVLCFWrdPeZaK",
+        Body = new FinderNoteCreate { Body = "some example string" },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderNote
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8205,6 +11575,8 @@ catch (ApiException<PostV1FinderProspectsByIdNotesError> ex)
 **OnSuccess**: <code>[FinderNote](src/AffiliaterailCom/Models/FinderNote.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1FinderProspectsByIdNotesError](src/AffiliaterailCom/Errors/PostV1FinderProspectsByIdNotesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderNote, PostV1FinderProspectsByIdNotesError&gt;&gt; PostV1FinderProspectsByIdNotesAsResult(PostV1FinderProspectsByIdNotesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8260,6 +11632,31 @@ catch (ApiException<PostV1FinderProspectsByIdRevealEmailError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.PostV1FinderProspectsByIdRevealEmailAsResult(
+    new PostV1FinderProspectsByIdRevealEmailRequest { Id = "fdi_7uSyy9FqVLCFWrdPeZaK" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderRevealResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8278,6 +11675,8 @@ catch (ApiException<PostV1FinderProspectsByIdRevealEmailError> ex)
 **OnSuccess**: <code>[FinderRevealResult](src/AffiliaterailCom/Models/FinderRevealResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1FinderProspectsByIdRevealEmailError](src/AffiliaterailCom/Errors/PostV1FinderProspectsByIdRevealEmailError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderRevealResult, PostV1FinderProspectsByIdRevealEmailError&gt;&gt; PostV1FinderProspectsByIdRevealEmailAsResult(PostV1FinderProspectsByIdRevealEmailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8331,6 +11730,33 @@ catch (ApiException<PostV1FinderProspectsHideError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.PostV1FinderProspectsHideAsResult(new PostV1FinderProspectsHideRequest
+{
+    Body = new FinderProspectHide { Ids = ["some example string"], Reason = Reason.SellsOwnProduct },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderHideResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8349,6 +11775,8 @@ catch (ApiException<PostV1FinderProspectsHideError> ex)
 **OnSuccess**: <code>[FinderHideResult](src/AffiliaterailCom/Models/FinderHideResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1FinderProspectsHideError](src/AffiliaterailCom/Errors/PostV1FinderProspectsHideError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderHideResult, PostV1FinderProspectsHideError&gt;&gt; PostV1FinderProspectsHideAsResult(PostV1FinderProspectsHideRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8400,6 +11828,31 @@ catch (ApiException<PostV1FinderProspectsRestoreError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.PostV1FinderProspectsRestoreAsResult(
+    new PostV1FinderProspectsRestoreRequest { Body = new FinderProspectRestore { Ids = ["some example string"] } });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderRestoreResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8418,6 +11871,8 @@ catch (ApiException<PostV1FinderProspectsRestoreError> ex)
 **OnSuccess**: <code>[FinderRestoreResult](src/AffiliaterailCom/Models/FinderRestoreResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1FinderProspectsRestoreError](src/AffiliaterailCom/Errors/PostV1FinderProspectsRestoreError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderRestoreResult, PostV1FinderProspectsRestoreError&gt;&gt; PostV1FinderProspectsRestoreAsResult(PostV1FinderProspectsRestoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8471,6 +11926,33 @@ catch (ApiException<PostV1FinderProspectsSaveError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.PostV1FinderProspectsSaveAsResult(new PostV1FinderProspectsSaveRequest
+{
+    Body = new FinderProspectSave { Ids = ["some example string"] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderSaveResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8489,6 +11971,8 @@ catch (ApiException<PostV1FinderProspectsSaveError> ex)
 **OnSuccess**: <code>[FinderSaveResult](src/AffiliaterailCom/Models/FinderSaveResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1FinderProspectsSaveError](src/AffiliaterailCom/Errors/PostV1FinderProspectsSaveError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderSaveResult, PostV1FinderProspectsSaveError&gt;&gt; PostV1FinderProspectsSaveAsResult(PostV1FinderProspectsSaveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8546,6 +12030,33 @@ catch (ApiException<PostV1FinderSearchesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.PostV1FinderSearchesAsResult(new PostV1FinderSearchesRequest
+{
+    Body = new FinderSearchCreate { Type = TypeFinderSearchCreate.Topic, Seed = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderSearch
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8564,6 +12075,8 @@ catch (ApiException<PostV1FinderSearchesError> ex)
 **OnSuccess**: <code>[FinderSearch](src/AffiliaterailCom/Models/FinderSearch.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1FinderSearchesError](src/AffiliaterailCom/Errors/PostV1FinderSearchesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderSearch, PostV1FinderSearchesError&gt;&gt; PostV1FinderSearchesAsResult(PostV1FinderSearchesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8625,6 +12138,33 @@ catch (ApiException<PostV1FinderSearchesCloneError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.PostV1FinderSearchesCloneAsResult(new PostV1FinderSearchesCloneRequest
+{
+    Body = new FinderCloneSearchCreate { Country = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderSearch
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8643,6 +12183,8 @@ catch (ApiException<PostV1FinderSearchesCloneError> ex)
 **OnSuccess**: <code>[FinderSearch](src/AffiliaterailCom/Models/FinderSearch.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1FinderSearchesCloneError](src/AffiliaterailCom/Errors/PostV1FinderSearchesCloneError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderSearch, PostV1FinderSearchesCloneError&gt;&gt; PostV1FinderSearchesCloneAsResult(PostV1FinderSearchesCloneRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8700,6 +12242,31 @@ catch (ApiException<PostV1FinderSearchesCloneProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecruitAffiliatesAi.PostV1FinderSearchesCloneProfileAsResult(
+    new PostV1FinderSearchesCloneProfileRequest { Body = new FinderCloneProfileCreate() });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FinderCloneProfile
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFinderError(out var payload))
+    {
+        // TODO: Handle 'payload' of type FinderError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8718,6 +12285,8 @@ catch (ApiException<PostV1FinderSearchesCloneProfileError> ex)
 **OnSuccess**: <code>[FinderCloneProfile](src/AffiliaterailCom/Models/FinderCloneProfile.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1FinderSearchesCloneProfileError](src/AffiliaterailCom/Errors/PostV1FinderSearchesCloneProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FinderCloneProfile, PostV1FinderSearchesCloneProfileError&gt;&gt; PostV1FinderSearchesCloneProfileAsResult(PostV1FinderSearchesCloneProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8776,6 +12345,34 @@ catch (ApiException<GetV1ReferralsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Referrals.GetV1ReferralsAsResult(new GetV1ReferralsRequest
+{
+    ProgramId = "prg_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ReferralList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8794,6 +12391,8 @@ catch (ApiException<GetV1ReferralsError> ex)
 **OnSuccess**: <code>[ReferralList](src/AffiliaterailCom/Models/ReferralList.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1ReferralsError](src/AffiliaterailCom/Errors/GetV1ReferralsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ReferralList, GetV1ReferralsError&gt;&gt; GetV1ReferralsAsResult(GetV1ReferralsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8845,6 +12444,33 @@ catch (ApiException<GetV1ReferralsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Referrals.GetV1ReferralsByIdAsResult(new GetV1ReferralsByIdRequest
+{
+    Id = "ref_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Referral
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8863,6 +12489,8 @@ catch (ApiException<GetV1ReferralsByIdError> ex)
 **OnSuccess**: <code>[Referral](src/AffiliaterailCom/Models/Referral.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1ReferralsByIdError](src/AffiliaterailCom/Errors/GetV1ReferralsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Referral, GetV1ReferralsByIdError&gt;&gt; GetV1ReferralsByIdAsResult(GetV1ReferralsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8920,6 +12548,33 @@ catch (ApiException<GetV1ReportsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Reports.GetV1ReportsAsResult(new GetV1ReportsRequest
+{
+    ProgramId = "prg_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Report
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8938,6 +12593,8 @@ catch (ApiException<GetV1ReportsError> ex)
 **OnSuccess**: <code>[Report](src/AffiliaterailCom/Models/Report.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1ReportsError](src/AffiliaterailCom/Errors/GetV1ReportsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Report, GetV1ReportsError&gt;&gt; GetV1ReportsAsResult(GetV1ReportsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8995,6 +12652,33 @@ catch (ApiException<DeleteV1ResourcesByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Resources.DeleteV1ResourcesByIdAsResult(new DeleteV1ResourcesByIdRequest
+{
+    Id = "res_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Deleted
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9013,6 +12697,8 @@ catch (ApiException<DeleteV1ResourcesByIdError> ex)
 **OnSuccess**: <code>[Deleted](src/AffiliaterailCom/Models/Deleted.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[DeleteV1ResourcesByIdError](src/AffiliaterailCom/Errors/DeleteV1ResourcesByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Deleted, DeleteV1ResourcesByIdError&gt;&gt; DeleteV1ResourcesByIdAsResult(DeleteV1ResourcesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9067,6 +12753,34 @@ catch (ApiException<GetV1ResourcesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Resources.GetV1ResourcesAsResult(new GetV1ResourcesRequest
+{
+    ProgramId = "prg_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ResourceList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9085,6 +12799,8 @@ catch (ApiException<GetV1ResourcesError> ex)
 **OnSuccess**: <code>[ResourceList](src/AffiliaterailCom/Models/ResourceList.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1ResourcesError](src/AffiliaterailCom/Errors/GetV1ResourcesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ResourceList, GetV1ResourcesError&gt;&gt; GetV1ResourcesAsResult(GetV1ResourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9136,6 +12852,33 @@ catch (ApiException<GetV1ResourcesByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Resources.GetV1ResourcesByIdAsResult(new GetV1ResourcesByIdRequest
+{
+    Id = "res_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Resource
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9154,6 +12897,8 @@ catch (ApiException<GetV1ResourcesByIdError> ex)
 **OnSuccess**: <code>[Resource](src/AffiliaterailCom/Models/Resource.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1ResourcesByIdError](src/AffiliaterailCom/Errors/GetV1ResourcesByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Resource, GetV1ResourcesByIdError&gt;&gt; GetV1ResourcesByIdAsResult(GetV1ResourcesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9212,6 +12957,38 @@ catch (ApiException<PostV1ResourcesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Resources.PostV1ResourcesAsResult(new PostV1ResourcesRequest
+{
+    Body = new ResourceCreate
+    {
+        ProgramId = "some example string",
+        Title = "some example string",
+        Url = "https://example.com",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Resource
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9230,6 +13007,8 @@ catch (ApiException<PostV1ResourcesError> ex)
 **OnSuccess**: <code>[Resource](src/AffiliaterailCom/Models/Resource.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1ResourcesError](src/AffiliaterailCom/Errors/PostV1ResourcesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Resource, PostV1ResourcesError&gt;&gt; PostV1ResourcesAsResult(PostV1ResourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9284,6 +13063,34 @@ catch (ApiException<PostV1ResourcesByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Resources.PostV1ResourcesByIdAsResult(new PostV1ResourcesByIdRequest
+{
+    Id = "res_7uSyy9FqVLCFWrdPeZaK",
+    Body = new ResourceUpdate(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Resource
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9302,6 +13109,8 @@ catch (ApiException<PostV1ResourcesByIdError> ex)
 **OnSuccess**: <code>[Resource](src/AffiliaterailCom/Models/Resource.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1ResourcesByIdError](src/AffiliaterailCom/Errors/PostV1ResourcesByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Resource, PostV1ResourcesByIdError&gt;&gt; PostV1ResourcesByIdAsResult(PostV1ResourcesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9356,6 +13165,30 @@ catch (ApiException<GetV1RiskFlagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Risk.GetV1RiskFlagsAsResult(new GetV1RiskFlagsRequest { ProgramId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RiskFlagList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9374,6 +13207,8 @@ catch (ApiException<GetV1RiskFlagsError> ex)
 **OnSuccess**: <code>[RiskFlagList](src/AffiliaterailCom/Models/RiskFlagList.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1RiskFlagsError](src/AffiliaterailCom/Errors/GetV1RiskFlagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RiskFlagList, GetV1RiskFlagsError&gt;&gt; GetV1RiskFlagsAsResult(GetV1RiskFlagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9422,6 +13257,30 @@ catch (ApiException<GetV1RiskFlagsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Risk.GetV1RiskFlagsByIdAsResult(new GetV1RiskFlagsByIdRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RiskFlag
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9440,6 +13299,8 @@ catch (ApiException<GetV1RiskFlagsByIdError> ex)
 **OnSuccess**: <code>[RiskFlag](src/AffiliaterailCom/Models/RiskFlag.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1RiskFlagsByIdError](src/AffiliaterailCom/Errors/GetV1RiskFlagsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RiskFlag, GetV1RiskFlagsByIdError&gt;&gt; GetV1RiskFlagsByIdAsResult(GetV1RiskFlagsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9494,6 +13355,34 @@ catch (ApiException<PostV1RiskFlagsByIdResolveError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Risk.PostV1RiskFlagsByIdResolveAsResult(new PostV1RiskFlagsByIdResolveRequest
+{
+    Id = "some example string",
+    Body = new RiskFlagResolve { Note = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RiskFlag
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9512,6 +13401,8 @@ catch (ApiException<PostV1RiskFlagsByIdResolveError> ex)
 **OnSuccess**: <code>[RiskFlag](src/AffiliaterailCom/Models/RiskFlag.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1RiskFlagsByIdResolveError](src/AffiliaterailCom/Errors/PostV1RiskFlagsByIdResolveError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RiskFlag, PostV1RiskFlagsByIdResolveError&gt;&gt; PostV1RiskFlagsByIdResolveAsResult(PostV1RiskFlagsByIdResolveRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9568,6 +13459,34 @@ catch (ApiException<GetV1SalesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sales.GetV1SalesAsResult(new GetV1SalesRequest
+{
+    ProgramId = "prg_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SaleList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9586,6 +13505,8 @@ catch (ApiException<GetV1SalesError> ex)
 **OnSuccess**: <code>[SaleList](src/AffiliaterailCom/Models/SaleList.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1SalesError](src/AffiliaterailCom/Errors/GetV1SalesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SaleList, GetV1SalesError&gt;&gt; GetV1SalesAsResult(GetV1SalesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9634,6 +13555,30 @@ catch (ApiException<GetV1SalesByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sales.GetV1SalesByIdAsResult(new GetV1SalesByIdRequest { Id = "sale_7uSyy9FqVLCFWrdPeZaK" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Sale
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9652,6 +13597,8 @@ catch (ApiException<GetV1SalesByIdError> ex)
 **OnSuccess**: <code>[Sale](src/AffiliaterailCom/Models/Sale.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1SalesByIdError](src/AffiliaterailCom/Errors/GetV1SalesByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Sale, GetV1SalesByIdError&gt;&gt; GetV1SalesByIdAsResult(GetV1SalesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9712,6 +13659,40 @@ catch (ApiException<PostV1SalesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sales.PostV1SalesAsResult(new PostV1SalesRequest
+{
+    Body = new SaleCreate
+    {
+        ProgramId = "some example string",
+        CustomerId = "some example string",
+        ExternalChargeId = "some example string",
+        AmountMinor = 1,
+        Currency = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SaleWithOutcome
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9730,6 +13711,8 @@ catch (ApiException<PostV1SalesError> ex)
 **OnSuccess**: <code>[SaleWithOutcome](src/AffiliaterailCom/Models/SaleWithOutcome.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1SalesError](src/AffiliaterailCom/Errors/PostV1SalesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SaleWithOutcome, PostV1SalesError&gt;&gt; PostV1SalesAsResult(PostV1SalesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9783,6 +13766,33 @@ catch (ApiException<PostV1SalesByIdRefundError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sales.PostV1SalesByIdRefundAsResult(new PostV1SalesByIdRefundRequest
+{
+    Id = "sale_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RefundResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9801,6 +13811,8 @@ catch (ApiException<PostV1SalesByIdRefundError> ex)
 **OnSuccess**: <code>[RefundResult](src/AffiliaterailCom/Models/RefundResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1SalesByIdRefundError](src/AffiliaterailCom/Errors/PostV1SalesByIdRefundError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RefundResult, PostV1SalesByIdRefundError&gt;&gt; PostV1SalesByIdRefundAsResult(PostV1SalesByIdRefundRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9853,6 +13865,33 @@ catch (ApiException<DeleteV1TagsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.DeleteV1TagsByIdAsResult(new DeleteV1TagsByIdRequest
+{
+    Id = "tag_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Deleted
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9871,6 +13910,8 @@ catch (ApiException<DeleteV1TagsByIdError> ex)
 **OnSuccess**: <code>[Deleted](src/AffiliaterailCom/Models/Deleted.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[DeleteV1TagsByIdError](src/AffiliaterailCom/Errors/DeleteV1TagsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Deleted, DeleteV1TagsByIdError&gt;&gt; DeleteV1TagsByIdAsResult(DeleteV1TagsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9925,6 +13966,34 @@ catch (ApiException<GetV1TagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.GetV1TagsAsResult(new GetV1TagsRequest
+{
+    ProgramId = "prg_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TagList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9943,6 +14012,8 @@ catch (ApiException<GetV1TagsError> ex)
 **OnSuccess**: <code>[TagList](src/AffiliaterailCom/Models/TagList.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1TagsError](src/AffiliaterailCom/Errors/GetV1TagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TagList, GetV1TagsError&gt;&gt; GetV1TagsAsResult(GetV1TagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9991,6 +14062,30 @@ catch (ApiException<GetV1TagsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.GetV1TagsByIdAsResult(new GetV1TagsByIdRequest { Id = "tag_7uSyy9FqVLCFWrdPeZaK" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Tag
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10009,6 +14104,8 @@ catch (ApiException<GetV1TagsByIdError> ex)
 **OnSuccess**: <code>[Tag](src/AffiliaterailCom/Models/Tag.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1TagsByIdError](src/AffiliaterailCom/Errors/GetV1TagsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Tag, GetV1TagsByIdError&gt;&gt; GetV1TagsByIdAsResult(GetV1TagsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10060,6 +14157,33 @@ catch (ApiException<PostV1TagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.PostV1TagsAsResult(new PostV1TagsRequest
+{
+    Body = new TagCreate { ProgramId = "some example string", Name = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Tag
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10078,6 +14202,8 @@ catch (ApiException<PostV1TagsError> ex)
 **OnSuccess**: <code>[Tag](src/AffiliaterailCom/Models/Tag.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1TagsError](src/AffiliaterailCom/Errors/PostV1TagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Tag, PostV1TagsError&gt;&gt; PostV1TagsAsResult(PostV1TagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10130,6 +14256,34 @@ catch (ApiException<PostV1TagsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.PostV1TagsByIdAsResult(new PostV1TagsByIdRequest
+{
+    Id = "tag_7uSyy9FqVLCFWrdPeZaK",
+    Body = new TagUpdate(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Tag
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10148,6 +14302,8 @@ catch (ApiException<PostV1TagsByIdError> ex)
 **OnSuccess**: <code>[Tag](src/AffiliaterailCom/Models/Tag.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1TagsByIdError](src/AffiliaterailCom/Errors/PostV1TagsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Tag, PostV1TagsByIdError&gt;&gt; PostV1TagsByIdAsResult(PostV1TagsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10204,6 +14360,34 @@ catch (ApiException<GetV1TaxFormStatusesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TaxForms.GetV1TaxFormStatusesAsResult(new GetV1TaxFormStatusesRequest
+{
+    ProgramId = "prg_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TaxFormStatusList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10222,6 +14406,8 @@ catch (ApiException<GetV1TaxFormStatusesError> ex)
 **OnSuccess**: <code>[TaxFormStatusList](src/AffiliaterailCom/Models/TaxFormStatusList.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1TaxFormStatusesError](src/AffiliaterailCom/Errors/GetV1TaxFormStatusesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TaxFormStatusList, GetV1TaxFormStatusesError&gt;&gt; GetV1TaxFormStatusesAsResult(GetV1TaxFormStatusesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10273,6 +14459,33 @@ catch (ApiException<GetV1TaxFormStatusesByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TaxForms.GetV1TaxFormStatusesByIdAsResult(new GetV1TaxFormStatusesByIdRequest
+{
+    Id = "tax_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TaxFormStatus
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10291,6 +14504,8 @@ catch (ApiException<GetV1TaxFormStatusesByIdError> ex)
 **OnSuccess**: <code>[TaxFormStatus](src/AffiliaterailCom/Models/TaxFormStatus.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1TaxFormStatusesByIdError](src/AffiliaterailCom/Errors/GetV1TaxFormStatusesByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TaxFormStatus, GetV1TaxFormStatusesByIdError&gt;&gt; GetV1TaxFormStatusesByIdAsResult(GetV1TaxFormStatusesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10346,6 +14561,33 @@ catch (ApiException<DeleteV1WebhookEndpointsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhookEndpoints.DeleteV1WebhookEndpointsByIdAsResult(new DeleteV1WebhookEndpointsByIdRequest
+{
+    Id = "whe_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Deleted
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10364,6 +14606,8 @@ catch (ApiException<DeleteV1WebhookEndpointsByIdError> ex)
 **OnSuccess**: <code>[Deleted](src/AffiliaterailCom/Models/Deleted.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[DeleteV1WebhookEndpointsByIdError](src/AffiliaterailCom/Errors/DeleteV1WebhookEndpointsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Deleted, DeleteV1WebhookEndpointsByIdError&gt;&gt; DeleteV1WebhookEndpointsByIdAsResult(DeleteV1WebhookEndpointsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10418,6 +14662,34 @@ catch (ApiException<GetV1WebhookEndpointsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhookEndpoints.GetV1WebhookEndpointsAsResult(new GetV1WebhookEndpointsRequest
+{
+    ProgramId = "prg_7uSyy9FqVLCFWrdPeZaK",
+    Limit = "25",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WebhookEndpointList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10436,6 +14708,8 @@ catch (ApiException<GetV1WebhookEndpointsError> ex)
 **OnSuccess**: <code>[WebhookEndpointList](src/AffiliaterailCom/Models/WebhookEndpointList.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1WebhookEndpointsError](src/AffiliaterailCom/Errors/GetV1WebhookEndpointsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WebhookEndpointList, GetV1WebhookEndpointsError&gt;&gt; GetV1WebhookEndpointsAsResult(GetV1WebhookEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10487,6 +14761,33 @@ catch (ApiException<GetV1WebhookEndpointsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhookEndpoints.GetV1WebhookEndpointsByIdAsResult(new GetV1WebhookEndpointsByIdRequest
+{
+    Id = "whe_7uSyy9FqVLCFWrdPeZaK",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WebhookEndpoint
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10505,6 +14806,8 @@ catch (ApiException<GetV1WebhookEndpointsByIdError> ex)
 **OnSuccess**: <code>[WebhookEndpoint](src/AffiliaterailCom/Models/WebhookEndpoint.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1WebhookEndpointsByIdError](src/AffiliaterailCom/Errors/GetV1WebhookEndpointsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WebhookEndpoint, GetV1WebhookEndpointsByIdError&gt;&gt; GetV1WebhookEndpointsByIdAsResult(GetV1WebhookEndpointsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10556,6 +14859,31 @@ catch (ApiException<GetV1WebhookEndpointsByIdDeliveriesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhookEndpoints.GetV1WebhookEndpointsByIdDeliveriesAsResult(
+    new GetV1WebhookEndpointsByIdDeliveriesRequest { Id = "whe_7uSyy9FqVLCFWrdPeZaK" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V1WebhookEndpointsDeliveriesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10574,6 +14902,8 @@ catch (ApiException<GetV1WebhookEndpointsByIdDeliveriesError> ex)
 **OnSuccess**: <code>[V1WebhookEndpointsDeliveriesResponse](src/AffiliaterailCom/Models/V1WebhookEndpointsDeliveriesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1WebhookEndpointsByIdDeliveriesError](src/AffiliaterailCom/Errors/GetV1WebhookEndpointsByIdDeliveriesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V1WebhookEndpointsDeliveriesResponse, GetV1WebhookEndpointsByIdDeliveriesError&gt;&gt; GetV1WebhookEndpointsByIdDeliveriesAsResult(GetV1WebhookEndpointsByIdDeliveriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10624,6 +14954,30 @@ catch (ApiException<GetV1WebhookEventsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhookEndpoints.GetV1WebhookEventsAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V1WebhookEventsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -10632,6 +14986,8 @@ catch (ApiException<GetV1WebhookEventsError> ex)
 **OnSuccess**: <code>[V1WebhookEventsResponse](src/AffiliaterailCom/Models/V1WebhookEventsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[GetV1WebhookEventsError](src/AffiliaterailCom/Errors/GetV1WebhookEventsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V1WebhookEventsResponse, GetV1WebhookEventsError&gt;&gt; GetV1WebhookEventsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10683,6 +15039,31 @@ catch (ApiException<PostV1WebhookDeliveriesByIdReplayError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhookEndpoints.PostV1WebhookDeliveriesByIdReplayAsResult(
+    new PostV1WebhookDeliveriesByIdReplayRequest { Id = "whd_7uSyy9FqVLCFWrdPeZaK" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V1WebhookDeliveriesReplayResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10701,6 +15082,8 @@ catch (ApiException<PostV1WebhookDeliveriesByIdReplayError> ex)
 **OnSuccess**: <code>[V1WebhookDeliveriesReplayResponse](src/AffiliaterailCom/Models/V1WebhookDeliveriesReplayResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1WebhookDeliveriesByIdReplayError](src/AffiliaterailCom/Errors/PostV1WebhookDeliveriesByIdReplayError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V1WebhookDeliveriesReplayResponse, PostV1WebhookDeliveriesByIdReplayError&gt;&gt; PostV1WebhookDeliveriesByIdReplayAsResult(PostV1WebhookDeliveriesByIdReplayRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10754,6 +15137,33 @@ catch (ApiException<PostV1WebhookEndpointsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhookEndpoints.PostV1WebhookEndpointsAsResult(new PostV1WebhookEndpointsRequest
+{
+    Body = new WebhookEndpointCreate { ProgramId = "some example string", Url = "https://example.com" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WebhookEndpoint
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10772,6 +15182,8 @@ catch (ApiException<PostV1WebhookEndpointsError> ex)
 **OnSuccess**: <code>[WebhookEndpoint](src/AffiliaterailCom/Models/WebhookEndpoint.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1WebhookEndpointsError](src/AffiliaterailCom/Errors/PostV1WebhookEndpointsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WebhookEndpoint, PostV1WebhookEndpointsError&gt;&gt; PostV1WebhookEndpointsAsResult(PostV1WebhookEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10824,6 +15236,34 @@ catch (ApiException<PostV1WebhookEndpointsByIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhookEndpoints.PostV1WebhookEndpointsByIdAsResult(new PostV1WebhookEndpointsByIdRequest
+{
+    Id = "whe_7uSyy9FqVLCFWrdPeZaK",
+    Body = new WebhookEndpointUpdate(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WebhookEndpoint
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10842,6 +15282,8 @@ catch (ApiException<PostV1WebhookEndpointsByIdError> ex)
 **OnSuccess**: <code>[WebhookEndpoint](src/AffiliaterailCom/Models/WebhookEndpoint.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1WebhookEndpointsByIdError](src/AffiliaterailCom/Errors/PostV1WebhookEndpointsByIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WebhookEndpoint, PostV1WebhookEndpointsByIdError&gt;&gt; PostV1WebhookEndpointsByIdAsResult(PostV1WebhookEndpointsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10893,6 +15335,31 @@ catch (ApiException<PostV1WebhookEndpointsByIdPingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhookEndpoints.PostV1WebhookEndpointsByIdPingAsResult(
+    new PostV1WebhookEndpointsByIdPingRequest { Id = "whe_7uSyy9FqVLCFWrdPeZaK" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V1WebhookEndpointsPingResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10911,6 +15378,8 @@ catch (ApiException<PostV1WebhookEndpointsByIdPingError> ex)
 **OnSuccess**: <code>[V1WebhookEndpointsPingResponse](src/AffiliaterailCom/Models/V1WebhookEndpointsPingResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1WebhookEndpointsByIdPingError](src/AffiliaterailCom/Errors/PostV1WebhookEndpointsByIdPingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V1WebhookEndpointsPingResponse, PostV1WebhookEndpointsByIdPingError&gt;&gt; PostV1WebhookEndpointsByIdPingAsResult(PostV1WebhookEndpointsByIdPingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10962,6 +15431,31 @@ catch (ApiException<PostV1WebhookEndpointsByIdRotateSecretError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhookEndpoints.PostV1WebhookEndpointsByIdRotateSecretAsResult(
+    new PostV1WebhookEndpointsByIdRotateSecretRequest { Id = "whe_7uSyy9FqVLCFWrdPeZaK" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type WebhookEndpoint
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10980,6 +15474,8 @@ catch (ApiException<PostV1WebhookEndpointsByIdRotateSecretError> ex)
 **OnSuccess**: <code>[WebhookEndpoint](src/AffiliaterailCom/Models/WebhookEndpoint.cs)</code>
 
 **OnError**: <code>[ApiException](src/AffiliaterailCom/Core/Exceptions/ApiException.cs)&lt;[PostV1WebhookEndpointsByIdRotateSecretError](src/AffiliaterailCom/Errors/PostV1WebhookEndpointsByIdRotateSecretError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;WebhookEndpoint, PostV1WebhookEndpointsByIdRotateSecretError&gt;&gt; PostV1WebhookEndpointsByIdRotateSecretAsResult(PostV1WebhookEndpointsByIdRotateSecretRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

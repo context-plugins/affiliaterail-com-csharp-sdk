@@ -7,8 +7,9 @@ namespace AffiliaterailCom.Models;
 
 public record FinderListMembersResult
 {
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_list_members_result";
+    public string Object { get; private init; } = "finder_list_members_result";
 
     /// <summary>
     /// Prefixed id (<c>fls_…</c>)

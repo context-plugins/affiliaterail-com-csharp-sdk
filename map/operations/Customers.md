@@ -12,6 +12,7 @@ Accessor: `client.Customers` · Source: `src/AffiliaterailCom/Api/Customers.cs` 
 - **Signature**: `DeleteV1CustomersById(DeleteV1CustomersByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `Deleted`
+- **Result**: `Task<ApiResult<Deleted, DeleteV1CustomersByIdError>> DeleteV1CustomersByIdAsResult(DeleteV1CustomersByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteV1CustomersByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Customers` · Source: `src/AffiliaterailCom/Api/Customers.cs` 
   - required: `ProgramId`
 - **Query params (wire ← C#)**: `program_id` ← `ProgramId`, `limit` ← `Limit`, `starting_after` ← `StartingAfter`, `ending_before` ← `EndingBefore`, `expand[]` ← `Expand`, `include[]` ← `Include`, `partner_id` ← `PartnerId`, `status` ← `Status`, `email` ← `Email`, `external_customer_id` ← `ExternalCustomerId`
 - **Returns**: `CustomerList`
+- **Result**: `Task<ApiResult<CustomerList, GetV1CustomersError>> GetV1CustomersAsResult(GetV1CustomersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1CustomersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -49,6 +51,7 @@ Accessor: `client.Customers` · Source: `src/AffiliaterailCom/Api/Customers.cs` 
   - required: `Id`
 - **Query params (wire ← C#)**: `expand[]` ← `Expand`, `include[]` ← `Include`
 - **Returns**: `Customer`
+- **Result**: `Task<ApiResult<Customer, GetV1CustomersByIdError>> GetV1CustomersByIdAsResult(GetV1CustomersByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1CustomersByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -67,6 +70,7 @@ Accessor: `client.Customers` · Source: `src/AffiliaterailCom/Api/Customers.cs` 
 - **Signature**: `PostV1Customers(PostV1CustomersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `Customer`
+- **Result**: `Task<ApiResult<Customer, PostV1CustomersError>> PostV1CustomersAsResult(PostV1CustomersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1CustomersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -84,6 +88,7 @@ Accessor: `client.Customers` · Source: `src/AffiliaterailCom/Api/Customers.cs` 
 - **Signature**: `PostV1CustomersById(PostV1CustomersByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `Customer`
+- **Result**: `Task<ApiResult<Customer, PostV1CustomersByIdError>> PostV1CustomersByIdAsResult(PostV1CustomersByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1CustomersByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

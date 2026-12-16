@@ -17,8 +17,9 @@ public record Balance
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "balance";
+    public string Object { get; private init; } = "balance";
 
     /// <summary>
     /// Prefixed id (<c>part_…</c>)

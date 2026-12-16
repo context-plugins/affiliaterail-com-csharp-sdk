@@ -19,8 +19,9 @@ public record TaxFormStatus
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "tax_form_status";
+    public string Object { get; private init; } = "tax_form_status";
 
     /// <summary>
     /// Prefixed id (<c>part_…</c>)

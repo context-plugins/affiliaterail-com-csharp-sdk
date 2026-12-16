@@ -12,6 +12,7 @@ Accessor: `client.Coupons` · Source: `src/AffiliaterailCom/Api/Coupons.cs` · 5
 - **Signature**: `DeleteV1CouponsById(DeleteV1CouponsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `Deleted`
+- **Result**: `Task<ApiResult<Deleted, DeleteV1CouponsByIdError>> DeleteV1CouponsByIdAsResult(DeleteV1CouponsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteV1CouponsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Coupons` · Source: `src/AffiliaterailCom/Api/Coupons.cs` · 5
   - required: `ProgramId`
 - **Query params (wire ← C#)**: `program_id` ← `ProgramId`, `limit` ← `Limit`, `starting_after` ← `StartingAfter`, `ending_before` ← `EndingBefore`, `expand[]` ← `Expand`, `include[]` ← `Include`, `partner_id` ← `PartnerId`
 - **Returns**: `CouponList`
+- **Result**: `Task<ApiResult<CouponList, GetV1CouponsError>> GetV1CouponsAsResult(GetV1CouponsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1CouponsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -48,6 +50,7 @@ Accessor: `client.Coupons` · Source: `src/AffiliaterailCom/Api/Coupons.cs` · 5
   - required: `Id`
 - **Query params (wire ← C#)**: `expand[]` ← `Expand`, `include[]` ← `Include`
 - **Returns**: `Coupon`
+- **Result**: `Task<ApiResult<Coupon, GetV1CouponsByIdError>> GetV1CouponsByIdAsResult(GetV1CouponsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1CouponsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -66,6 +69,7 @@ Accessor: `client.Coupons` · Source: `src/AffiliaterailCom/Api/Coupons.cs` · 5
 - **Signature**: `PostV1Coupons(PostV1CouponsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `Coupon`
+- **Result**: `Task<ApiResult<Coupon, PostV1CouponsError>> PostV1CouponsAsResult(PostV1CouponsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1CouponsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -83,6 +87,7 @@ Accessor: `client.Coupons` · Source: `src/AffiliaterailCom/Api/Coupons.cs` · 5
 - **Signature**: `PostV1CouponsById(PostV1CouponsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `Coupon`
+- **Result**: `Task<ApiResult<Coupon, PostV1CouponsByIdError>> PostV1CouponsByIdAsResult(PostV1CouponsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1CouponsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

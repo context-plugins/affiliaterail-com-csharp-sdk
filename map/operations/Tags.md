@@ -12,6 +12,7 @@ Accessor: `client.Tags` · Source: `src/AffiliaterailCom/Api/Tags.cs` · 5 opera
 - **Signature**: `DeleteV1TagsById(DeleteV1TagsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `Deleted`
+- **Result**: `Task<ApiResult<Deleted, DeleteV1TagsByIdError>> DeleteV1TagsByIdAsResult(DeleteV1TagsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteV1TagsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Tags` · Source: `src/AffiliaterailCom/Api/Tags.cs` · 5 opera
   - required: `ProgramId`
 - **Query params (wire ← C#)**: `program_id` ← `ProgramId`, `limit` ← `Limit`, `starting_after` ← `StartingAfter`, `ending_before` ← `EndingBefore`, `expand[]` ← `Expand`, `include[]` ← `Include`
 - **Returns**: `TagList`
+- **Result**: `Task<ApiResult<TagList, GetV1TagsError>> GetV1TagsAsResult(GetV1TagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1TagsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.Tags` · Source: `src/AffiliaterailCom/Api/Tags.cs` · 5 opera
 - **Signature**: `GetV1TagsById(GetV1TagsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `Tag`
+- **Result**: `Task<ApiResult<Tag, GetV1TagsByIdError>> GetV1TagsByIdAsResult(GetV1TagsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1TagsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -63,6 +66,7 @@ Accessor: `client.Tags` · Source: `src/AffiliaterailCom/Api/Tags.cs` · 5 opera
 - **Signature**: `PostV1Tags(PostV1TagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `Tag`
+- **Result**: `Task<ApiResult<Tag, PostV1TagsError>> PostV1TagsAsResult(PostV1TagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1TagsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -80,6 +84,7 @@ Accessor: `client.Tags` · Source: `src/AffiliaterailCom/Api/Tags.cs` · 5 opera
 - **Signature**: `PostV1TagsById(PostV1TagsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `Tag`
+- **Result**: `Task<ApiResult<Tag, PostV1TagsByIdError>> PostV1TagsByIdAsResult(PostV1TagsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1TagsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

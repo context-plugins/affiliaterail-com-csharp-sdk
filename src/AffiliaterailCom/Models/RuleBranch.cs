@@ -20,8 +20,9 @@ public record RuleBranch
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "rule_branch";
+    public string Object { get; private init; } = "rule_branch";
 
     /// <summary>
     /// Prefixed id (<c>flw_…</c>)

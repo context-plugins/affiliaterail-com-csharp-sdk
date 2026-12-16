@@ -8,8 +8,9 @@ namespace AffiliaterailCom.Models;
 
 public record FinderAsk
 {
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_ask";
+    public string Object { get; private init; } = "finder_ask";
 
     /// <summary>
     /// The filters the question set. Only what the question said or plainly meant

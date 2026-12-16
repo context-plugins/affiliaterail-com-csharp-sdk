@@ -8,8 +8,9 @@ namespace AffiliaterailCom.Models;
 
 public record FinderCredits
 {
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_credits";
+    public string Object { get; private init; } = "finder_credits";
 
     [JsonPropertyName("balances")]
     public required IReadOnlyList<FinderCreditBalance> Balances

@@ -19,8 +19,9 @@ public record FinderCampaignDetail
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_campaign";
+    public string Object { get; private init; } = "finder_campaign";
 
     /// <summary>
     /// Prefixed id (<c>fbr_…</c>)

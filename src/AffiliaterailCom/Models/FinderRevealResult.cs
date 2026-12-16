@@ -8,8 +8,9 @@ namespace AffiliaterailCom.Models;
 
 public record FinderRevealResult
 {
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_email_reveal";
+    public string Object { get; private init; } = "finder_email_reveal";
 
     /// <summary>
     /// Prefixed id (<c>fdi_…</c>)

@@ -19,8 +19,9 @@ public record Sequence
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "sequence";
+    public string Object { get; private init; } = "sequence";
 
     /// <summary>
     /// Prefixed id (<c>prg_…</c>)

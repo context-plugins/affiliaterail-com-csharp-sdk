@@ -20,8 +20,9 @@ public record Link
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "link";
+    public string Object { get; private init; } = "link";
 
     /// <summary>
     /// Prefixed id (<c>part_…</c>)

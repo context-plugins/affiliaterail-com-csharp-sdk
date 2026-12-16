@@ -12,6 +12,7 @@ Accessor: `client.Partners` · Source: `src/AffiliaterailCom/Api/Partners.cs` ·
 - **Signature**: `DeleteV1PartnersById(DeleteV1PartnersByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `Deleted`
+- **Result**: `Task<ApiResult<Deleted, DeleteV1PartnersByIdError>> DeleteV1PartnersByIdAsResult(DeleteV1PartnersByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteV1PartnersByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Partners` · Source: `src/AffiliaterailCom/Api/Partners.cs` ·
   - required: `ProgramId`
 - **Query params (wire ← C#)**: `program_id` ← `ProgramId`, `limit` ← `Limit`, `starting_after` ← `StartingAfter`, `ending_before` ← `EndingBefore`, `expand[]` ← `Expand`, `include[]` ← `Include`, `status` ← `Status`, `group_id` ← `GroupId`, `email` ← `Email`, `handle` ← `Handle`, `search` ← `Search`
 - **Returns**: `PartnerList`
+- **Result**: `Task<ApiResult<PartnerList, GetV1PartnersError>> GetV1PartnersAsResult(GetV1PartnersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1PartnersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -49,6 +51,7 @@ Accessor: `client.Partners` · Source: `src/AffiliaterailCom/Api/Partners.cs` ·
   - required: `Id`
 - **Query params (wire ← C#)**: `expand[]` ← `Expand`, `include[]` ← `Include`
 - **Returns**: `Partner`
+- **Result**: `Task<ApiResult<Partner, GetV1PartnersByIdError>> GetV1PartnersByIdAsResult(GetV1PartnersByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1PartnersByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -67,6 +70,7 @@ Accessor: `client.Partners` · Source: `src/AffiliaterailCom/Api/Partners.cs` ·
 - **Signature**: `PostV1Partners(PostV1PartnersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `Partner`
+- **Result**: `Task<ApiResult<Partner, PostV1PartnersError>> PostV1PartnersAsResult(PostV1PartnersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1PartnersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetV1Partners409ErrorPostV1Partners([NotNullWhen(true)] out V1Partners409ErrorPostV1Partners? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -85,6 +89,7 @@ Accessor: `client.Partners` · Source: `src/AffiliaterailCom/Api/Partners.cs` ·
 - **Signature**: `PostV1PartnersById(PostV1PartnersByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `Partner`
+- **Result**: `Task<ApiResult<Partner, PostV1PartnersByIdError>> PostV1PartnersByIdAsResult(PostV1PartnersByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1PartnersByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -102,6 +107,7 @@ Accessor: `client.Partners` · Source: `src/AffiliaterailCom/Api/Partners.cs` ·
 - **Signature**: `PostV1PartnersByIdSso(PostV1PartnersByIdSsoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `MagicLink`
+- **Result**: `Task<ApiResult<MagicLink, PostV1PartnersByIdSsoError>> PostV1PartnersByIdSsoAsResult(PostV1PartnersByIdSsoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1PartnersByIdSsoError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetJsonElement(out JsonElement value)` [501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

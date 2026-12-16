@@ -19,8 +19,9 @@ public record FinderActivity
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_activity";
+    public string Object { get; private init; } = "finder_activity";
 
     /// <summary>
     /// What happened, like <c>stage.moved</c>, <c>note.added</c> or <c>reply.received</c>. The list is in the API guide.

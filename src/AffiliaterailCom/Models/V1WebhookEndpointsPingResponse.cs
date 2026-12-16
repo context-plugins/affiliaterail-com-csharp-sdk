@@ -6,8 +6,9 @@ namespace AffiliaterailCom.Models;
 
 public record V1WebhookEndpointsPingResponse
 {
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "webhook_ping";
+    public string Object { get; private init; } = "webhook_ping";
 
     [JsonPropertyName("delivery_id")]
     public required string DeliveryId

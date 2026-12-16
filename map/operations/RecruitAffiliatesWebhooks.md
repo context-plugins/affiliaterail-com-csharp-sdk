@@ -12,6 +12,7 @@ Accessor: `client.RecruitAffiliatesWebhooks` · Source: `src/AffiliaterailCom/Ap
 - **Signature**: `DeleteV1FinderWebhookEndpointsById(DeleteV1FinderWebhookEndpointsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `FinderWebhookDeleted`
+- **Result**: `Task<ApiResult<FinderWebhookDeleted, DeleteV1FinderWebhookEndpointsByIdError>> DeleteV1FinderWebhookEndpointsByIdAsResult(DeleteV1FinderWebhookEndpointsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteV1FinderWebhookEndpointsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.RecruitAffiliatesWebhooks` · Source: `src/AffiliaterailCom/Ap
 - **Signature**: `GetV1FinderWebhookEndpoints(GetV1FinderWebhookEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `FinderWebhookEndpointPage`
+- **Result**: `Task<ApiResult<FinderWebhookEndpointPage, GetV1FinderWebhookEndpointsError>> GetV1FinderWebhookEndpointsAsResult(GetV1FinderWebhookEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderWebhookEndpointsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -44,6 +46,7 @@ Accessor: `client.RecruitAffiliatesWebhooks` · Source: `src/AffiliaterailCom/Ap
 - **Signature**: `GetV1FinderWebhookEndpointsById(GetV1FinderWebhookEndpointsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `FinderWebhookEndpoint`
+- **Result**: `Task<ApiResult<FinderWebhookEndpoint, GetV1FinderWebhookEndpointsByIdError>> GetV1FinderWebhookEndpointsByIdAsResult(GetV1FinderWebhookEndpointsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderWebhookEndpointsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -61,6 +64,7 @@ Accessor: `client.RecruitAffiliatesWebhooks` · Source: `src/AffiliaterailCom/Ap
   - required: `Id`
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `FinderWebhookDeliveryPage`
+- **Result**: `Task<ApiResult<FinderWebhookDeliveryPage, GetV1FinderWebhookEndpointsByIdDeliveriesError>> GetV1FinderWebhookEndpointsByIdDeliveriesAsResult(GetV1FinderWebhookEndpointsByIdDeliveriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1FinderWebhookEndpointsByIdDeliveriesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -77,6 +81,7 @@ Accessor: `client.RecruitAffiliatesWebhooks` · Source: `src/AffiliaterailCom/Ap
 - **Signature**: `PostV1FinderWebhookDeliveriesByIdReplay(PostV1FinderWebhookDeliveriesByIdReplayRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `FinderWebhookReplay`
+- **Result**: `Task<ApiResult<FinderWebhookReplay, PostV1FinderWebhookDeliveriesByIdReplayError>> PostV1FinderWebhookDeliveriesByIdReplayAsResult(PostV1FinderWebhookDeliveriesByIdReplayRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1FinderWebhookDeliveriesByIdReplayError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -93,6 +98,7 @@ Accessor: `client.RecruitAffiliatesWebhooks` · Source: `src/AffiliaterailCom/Ap
 - **Signature**: `PostV1FinderWebhookEndpoints(PostV1FinderWebhookEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `FinderWebhookEndpointWithSecret`
+- **Result**: `Task<ApiResult<FinderWebhookEndpointWithSecret, PostV1FinderWebhookEndpointsError>> PostV1FinderWebhookEndpointsAsResult(PostV1FinderWebhookEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1FinderWebhookEndpointsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -110,6 +116,7 @@ Accessor: `client.RecruitAffiliatesWebhooks` · Source: `src/AffiliaterailCom/Ap
 - **Signature**: `PostV1FinderWebhookEndpointsById(PostV1FinderWebhookEndpointsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `FinderWebhookEndpoint`
+- **Result**: `Task<ApiResult<FinderWebhookEndpoint, PostV1FinderWebhookEndpointsByIdError>> PostV1FinderWebhookEndpointsByIdAsResult(PostV1FinderWebhookEndpointsByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1FinderWebhookEndpointsByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -127,6 +134,7 @@ Accessor: `client.RecruitAffiliatesWebhooks` · Source: `src/AffiliaterailCom/Ap
 - **Signature**: `PostV1FinderWebhookEndpointsByIdRotateSecret(PostV1FinderWebhookEndpointsByIdRotateSecretRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `FinderWebhookEndpointWithSecret`
+- **Result**: `Task<ApiResult<FinderWebhookEndpointWithSecret, PostV1FinderWebhookEndpointsByIdRotateSecretError>> PostV1FinderWebhookEndpointsByIdRotateSecretAsResult(PostV1FinderWebhookEndpointsByIdRotateSecretRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1FinderWebhookEndpointsByIdRotateSecretError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -143,6 +151,7 @@ Accessor: `client.RecruitAffiliatesWebhooks` · Source: `src/AffiliaterailCom/Ap
 - **Signature**: `PostV1FinderWebhookEndpointsByIdTest(PostV1FinderWebhookEndpointsByIdTestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `FinderWebhookTestResult`
+- **Result**: `Task<ApiResult<FinderWebhookTestResult, PostV1FinderWebhookEndpointsByIdTestError>> PostV1FinderWebhookEndpointsByIdTestAsResult(PostV1FinderWebhookEndpointsByIdTestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1FinderWebhookEndpointsByIdTestError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFinderError([NotNullWhen(true)] out FinderError? value)` [400, 401, 402, 403, 404, 409, 422, 429, 501] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

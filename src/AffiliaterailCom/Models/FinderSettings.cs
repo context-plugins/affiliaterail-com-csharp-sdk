@@ -8,8 +8,9 @@ namespace AffiliaterailCom.Models;
 
 public record FinderSettings
 {
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "finder_settings";
+    public string Object { get; private init; } = "finder_settings";
 
     [JsonPropertyName("plan")]
     public required string Plan

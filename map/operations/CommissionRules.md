@@ -12,6 +12,7 @@ Accessor: `client.CommissionRules` · Source: `src/AffiliaterailCom/Api/Commissi
 - **Signature**: `DeleteV1RulesById(DeleteV1RulesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `Deleted`
+- **Result**: `Task<ApiResult<Deleted, DeleteV1RulesByIdError>> DeleteV1RulesByIdAsResult(DeleteV1RulesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteV1RulesByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.CommissionRules` · Source: `src/AffiliaterailCom/Api/Commissi
   - required: `ProgramId`
 - **Query params (wire ← C#)**: `program_id` ← `ProgramId`, `limit` ← `Limit`, `starting_after` ← `StartingAfter`, `ending_before` ← `EndingBefore`, `expand[]` ← `Expand`, `include[]` ← `Include`, `status` ← `Status`, `group_id` ← `GroupId`, `partner_id` ← `PartnerId`
 - **Returns**: `RuleList`
+- **Result**: `Task<ApiResult<RuleList, GetV1RulesError>> GetV1RulesAsResult(GetV1RulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1RulesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -49,6 +51,7 @@ Accessor: `client.CommissionRules` · Source: `src/AffiliaterailCom/Api/Commissi
   - required: `Id`
 - **Query params (wire ← C#)**: `expand[]` ← `Expand`, `include[]` ← `Include`
 - **Returns**: `Rule`
+- **Result**: `Task<ApiResult<Rule, GetV1RulesByIdError>> GetV1RulesByIdAsResult(GetV1RulesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1RulesByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -68,6 +71,7 @@ Accessor: `client.CommissionRules` · Source: `src/AffiliaterailCom/Api/Commissi
   - required: `Id`
 - **Query params (wire ← C#)**: `limit` ← `Limit`
 - **Returns**: `RuleRevisionList`
+- **Result**: `Task<ApiResult<RuleRevisionList, GetV1RulesByIdRevisionsError>> GetV1RulesByIdRevisionsAsResult(GetV1RulesByIdRevisionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1RulesByIdRevisionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -84,6 +88,7 @@ Accessor: `client.CommissionRules` · Source: `src/AffiliaterailCom/Api/Commissi
 - **Signature**: `PostV1Rules(PostV1RulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `Rule`
+- **Result**: `Task<ApiResult<Rule, PostV1RulesError>> PostV1RulesAsResult(PostV1RulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1RulesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -101,6 +106,7 @@ Accessor: `client.CommissionRules` · Source: `src/AffiliaterailCom/Api/Commissi
 - **Signature**: `PostV1RulesById(PostV1RulesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `Rule`
+- **Result**: `Task<ApiResult<Rule, PostV1RulesByIdError>> PostV1RulesByIdAsResult(PostV1RulesByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1RulesByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

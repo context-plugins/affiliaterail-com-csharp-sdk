@@ -22,8 +22,9 @@ public record Commission
         init => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "commission";
+    public string Object { get; private init; } = "commission";
 
     /// <summary>
     /// Prefixed id (<c>prg_…</c>)

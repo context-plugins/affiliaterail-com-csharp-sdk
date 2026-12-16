@@ -13,6 +13,7 @@ Accessor: `client.Clicks` · Source: `src/AffiliaterailCom/Api/Clicks.cs` · 3 o
   - required: `ProgramId`
 - **Query params (wire ← C#)**: `program_id` ← `ProgramId`, `limit` ← `Limit`, `starting_after` ← `StartingAfter`, `ending_before` ← `EndingBefore`, `expand[]` ← `Expand`, `include[]` ← `Include`, `partner_id` ← `PartnerId`, `link_id` ← `LinkId`, `referral_id` ← `ReferralId`
 - **Returns**: `ClickList`
+- **Result**: `Task<ApiResult<ClickList, GetV1ClicksError>> GetV1ClicksAsResult(GetV1ClicksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1ClicksError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.Clicks` · Source: `src/AffiliaterailCom/Api/Clicks.cs` · 3 o
   - required: `Id`
 - **Query params (wire ← C#)**: `expand[]` ← `Expand`, `include[]` ← `Include`
 - **Returns**: `Click`
+- **Result**: `Task<ApiResult<Click, GetV1ClicksByIdError>> GetV1ClicksByIdAsResult(GetV1ClicksByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetV1ClicksByIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -50,6 +52,7 @@ Accessor: `client.Clicks` · Source: `src/AffiliaterailCom/Api/Clicks.cs` · 3 o
 - **Signature**: `PostV1Clicks(PostV1ClicksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `Click`
+- **Result**: `Task<ApiResult<Click, PostV1ClicksError>> PostV1ClicksAsResult(PostV1ClicksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostV1ClicksError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 403, 404, 422, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
